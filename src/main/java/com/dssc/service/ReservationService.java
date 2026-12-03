@@ -64,6 +64,14 @@ public interface ReservationService {
             LocalDate reservationDate
     ) throws SQLException;
 
+    List<Reservation> getEquipmentConflicts(
+            int equipmentId,
+            LocalDate borrowDate,
+            LocalTime borrowTime,
+            LocalDate returnDate,
+            LocalTime returnTime
+    ) throws SQLException;
+
     List<AvailableTimeSlot> getAvailableTimeSlots(
             int classroomId,
             LocalDate reservationDate,

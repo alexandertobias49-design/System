@@ -132,6 +132,58 @@ public class ReservationDAOImpl implements ReservationDAO {
         return reservations;
     }
 
+    /**
+     * Overlapping Pending/Approved reservations that include the equipment.
+     * Reads the v_reservation_overview view plus reservationitem.
+     */
+    @Override
+    public List<Reservation> getEquipmentConflicts(
+            int equipmentId,
+            LocalDate borrowDate,
+            LocalTime borrowTime,
+            LocalDate returnDate,
+            LocalTime returnTime) throws SQLException {
+
+        List<Reservation> reservations = new ArrayList<>();
+
+        if (equipmentId <= 0 || borrowDate == null || borrowTime == null
+                || returnDate == null || returnTime == null) {
+            return reservations;
+        }
+
+        String sql = BASE_SELECT
+                + """
+                   WHERE v.status IN ('Pending', 'Approved')
+                     AND v.borrow_date IS NOT NULL
+                     AND TIMESTAMP(v.borrow_date, v.borrow_time)
+                         < TIMESTAMP(?, ?)
+                     AND TIMESTAMP(v.return_date, v.return_time)
+                         > TIMESTAMP(?, ?)
+                     AND EXISTS (
+                           SELECT 1
+                           FROM reservationitem ri
+                           WHERE ri.equipment_reservation_id = v.reservation_id
+                             AND ri.equipment_id = ?
+                     )
+                   ORDER BY v.borrow_date ASC, v.borrow_time ASC
+                  """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setDate(1, Date.valueOf(returnDate));
+            statement.setTime(2, Time.valueOf(returnTime));
+            statement.setDate(3, Date.valueOf(borrowDate));
+            statement.setTime(4, Time.valueOf(borrowTime));
+            statement.setInt(5, equipmentId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    reservations.add(mapResultSet(resultSet));
+                }
+            }
+        }
+        return reservations;
+    }
+
     // =========================================================
     // INSERT (header + exactly the matching child row)
     // =========================================================

@@ -567,6 +567,24 @@ public class ReservationServiceImpl implements ReservationService {
         );
     }
 
+    @Override
+    public List<Reservation> getEquipmentConflicts(
+            int equipmentId,
+            LocalDate borrowDate,
+            LocalTime borrowTime,
+            LocalDate returnDate,
+            LocalTime returnTime
+    ) throws SQLException {
+
+        return reservationDAO.getEquipmentConflicts(
+                equipmentId,
+                borrowDate,
+                borrowTime,
+                returnDate,
+                returnTime
+        );
+    }
+
     // =========================================================
     // AVAILABLE CLASSROOM TIME SLOTS
     // =========================================================

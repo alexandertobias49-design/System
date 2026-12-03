@@ -9,6 +9,7 @@ import com.dssc.model.reservation.ReservationRequest;
 import com.dssc.service.ReservationService;
 import com.dssc.service.reservation.ReservationMode;
 import com.dssc.service.reservation.ReservationModeFactory;
+import com.dssc.util.DisplayFormat;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -33,6 +34,9 @@ public class ReservationAvailabilityManager {
 
     private final ReservationModeFactory modeFactory =
             new ReservationModeFactory();
+
+    /** How many conflicting reservations are listed per equipment item. */
+    private static final int MAX_CONFLICT_LINES = 3;
 
     public ReservationAvailabilityManager(
             ReservationService reservationService,
@@ -147,9 +151,13 @@ public class ReservationAvailabilityManager {
                 } else {
 
                     problems.add(
-                            "The selected equipment is unavailable "
-                                    + "for the chosen borrow and "
-                                    + "return schedule."
+                            buildEquipmentConflictMessage(
+                                    booking,
+                                    equipmentBorrowDate,
+                                    equipmentBorrowTime,
+                                    returnDate,
+                                    returnTime
+                            )
                     );
                 }
             }
@@ -251,6 +259,101 @@ public class ReservationAvailabilityManager {
         }
 
         return message.toString();
+    }
+
+    /**
+     * Equipment conflict message: says the resource is unavailable, who holds
+     * it and when it is returned, so the student can pick another schedule.
+     */
+    private String buildEquipmentConflictMessage(
+            ReservationBooking booking,
+            LocalDate borrowDate,
+            LocalTime borrowTime,
+            LocalDate returnDate,
+            LocalTime returnTime
+    ) throws Exception {
+
+        StringBuilder message = new StringBuilder();
+
+        message.append("The selected equipment is unavailable ")
+                .append("for the chosen borrow and return schedule.");
+
+        int listed = 0;
+
+        for (ReservationItem item : booking.getItems()) {
+
+            List<Reservation> conflicts =
+                    reservationService.getEquipmentConflicts(
+                            item.getEquipmentId(),
+                            borrowDate,
+                            borrowTime,
+                            returnDate,
+                            returnTime
+                    );
+
+            if (conflicts.isEmpty()) {
+                continue;
+            }
+
+            String equipmentName = item.getEquipmentName();
+
+            if (equipmentName == null || equipmentName.isBlank()) {
+                equipmentName = "This equipment";
+            }
+
+            message.append("\n\n")
+                    .append(equipmentName)
+                    .append(" is already reserved:");
+
+            int shown = 0;
+
+            for (Reservation conflict : conflicts) {
+
+                if (shown == MAX_CONFLICT_LINES) {
+
+                    message.append("\n• and ")
+                            .append(conflicts.size() - shown)
+                            .append(" more reservation(s)");
+
+                    break;
+                }
+
+                message.append("\n• Borrowed by: ")
+                        .append(borrowerName(conflict))
+                        .append("  (")
+                        .append(conflict.getStatus())
+                        .append(")\n   ")
+                        .append(DisplayFormat.fullSchedule(conflict));
+
+                shown++;
+                listed++;
+            }
+        }
+
+        if (listed == 0) {
+
+            message.append("\n\nAll available units are already held by ")
+                    .append("another pending or approved reservation for ")
+                    .append("this period.");
+
+        } else {
+
+            message.append("\n\nThe equipment can be reserved again ")
+                    .append("once it is returned on the date shown above.");
+        }
+
+        return message.toString();
+    }
+
+    private String borrowerName(Reservation reservation) {
+
+        String name = reservation.getUserName();
+
+        if (name == null || name.isBlank()) {
+            return "another user";
+        }
+
+        return name;
     }
 
     public void resetAvailabilityCheck() {

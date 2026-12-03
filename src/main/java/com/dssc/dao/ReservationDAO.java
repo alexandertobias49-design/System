@@ -107,6 +107,19 @@ public interface ReservationDAO {
             LocalDate reservationDate
     ) throws SQLException;
 
+    /**
+     * Pending/Approved equipment reservations that overlap the given borrow
+     * period and actually contain the equipment. Used to tell the student who
+     * holds the equipment and when it comes back.
+     */
+    List<Reservation> getEquipmentConflicts(
+            int equipmentId,
+            LocalDate borrowDate,
+            LocalTime borrowTime,
+            LocalDate returnDate,
+            LocalTime returnTime
+    ) throws SQLException;
+
     // Classroom record: classroom + event schedule only.
     boolean isClassroomAvailable(
             Connection connection,
