@@ -250,12 +250,19 @@ public class ImageStorageServiceImpl implements ImageStorageService {
         }
         String cleaned = storedPath.trim().replace('\\', '/');
 
+        // Absolute path, or a path relative to the folder the app runs from.
         File direct = new File(cleaned);
-        if (direct.isAbsolute() && direct.isFile()) {
+        if (direct.isFile()) {
             return direct;
         }
 
         String withoutRootSlash = cleaned.startsWith("/") ? cleaned.substring(1) : cleaned;
+
+        // Relative to the folder the application runs from (project root).
+        File fromWorkingDirectory = new File(withoutRootSlash);
+        if (fromWorkingDirectory.isFile()) {
+            return fromWorkingDirectory;
+        }
 
         // Relative to the images root (most common case).
         File fromImages = new File(imagesRoot, stripImagesPrefix(withoutRootSlash));
@@ -272,8 +279,22 @@ public class ImageStorageServiceImpl implements ImageStorageService {
             }
         }
 
-        // Bundled classpath resources (e.g. /com.dssc/images/Equipment.png).
-        URL resource = getClass().getResource("/" + withoutRootSlash);
+        // Bundled classpath resources, either at their own path or under the
+        // bundled image folder (e.g. /com.dssc/images/equipment/projector.jpg).
+        File bundled = resolveBundledResource(withoutRootSlash);
+        if (bundled != null) {
+            return bundled;
+        }
+
+        return resolveBundledResource(
+                "com.dssc/images/" + stripImagesPrefix(withoutRootSlash));
+    }
+
+    /** Finds an image inside the built application, on disk or in a jar. */
+    private File resolveBundledResource(String path) {
+
+        URL resource = getClass().getResource("/" + path);
+
         if (resource != null && "file".equals(resource.getProtocol())) {
             try {
                 return new File(resource.toURI());
@@ -281,19 +302,22 @@ public class ImageStorageServiceImpl implements ImageStorageService {
                 return null;
             }
         }
-        InputStream stream = getClass().getResourceAsStream("/" + withoutRootSlash);
-        if (stream != null) {
-            try (InputStream ignored = stream) {
-                File temporary = File.createTempFile("dssc-image-", ".png");
-                temporary.deleteOnExit();
-                java.nio.file.Files.copy(ignored, temporary.toPath(),
-                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-                return temporary;
-            } catch (IOException exception) {
-                return null;
-            }
+
+        InputStream stream = getClass().getResourceAsStream("/" + path);
+
+        if (stream == null) {
+            return null;
         }
-        return null;
+
+        try (InputStream input = stream) {
+            File temporary = File.createTempFile("dssc-image-", ".png");
+            temporary.deleteOnExit();
+            java.nio.file.Files.copy(input, temporary.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return temporary;
+        } catch (IOException exception) {
+            return null;
+        }
     }
 
     private String stripImagesPrefix(String path) {
