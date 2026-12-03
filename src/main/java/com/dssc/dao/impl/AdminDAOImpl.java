@@ -96,69 +96,137 @@ public class AdminDAOImpl implements AdminDAO {
      */
     @Override
     public boolean isStillAvailable(int reservationId) throws SQLException {
-
         try (Connection connection = DatabaseConnection.getConnection()) {
+            return isStillAvailable(connection, reservationId);
+        }
+    }
 
-            String typeSql = "SELECT reservation_type FROM reservation WHERE reservation_id = ?";
-            String type;
-            try (PreparedStatement statement = connection.prepareStatement(typeSql)) {
-                statement.setInt(1, reservationId);
-                try (ResultSet resultSet = statement.executeQuery()) {
-                    if (!resultSet.next()) {
-                        return false;
-                    }
-                    type = resultSet.getString(1);
+    /**
+     * Same guard, read through the caller's approval transaction so the
+     * re-check and the status change stay one atomic step.
+     */
+    @Override
+    public boolean isStillAvailable(Connection connection, int reservationId)
+            throws SQLException {
+
+        if (connection == null) {
+            return false;
+        }
+
+        String typeSql = "SELECT reservation_type FROM reservation WHERE reservation_id = ?";
+        String type;
+        try (PreparedStatement statement = connection.prepareStatement(typeSql)) {
+            statement.setInt(1, reservationId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (!resultSet.next()) {
+                    return false;
                 }
+                type = resultSet.getString(1);
             }
+        }
 
-            if ("Classroom".equalsIgnoreCase(type)) {
-                String sql = """
-                        SELECT COUNT(*)
-                        FROM classroom_reservation target
-                        JOIN classroom_reservation other
-                          ON other.classroom_id = target.classroom_id
-                         AND other.reservation_date = target.reservation_date
-                         AND other.start_time < target.end_time
-                         AND other.end_time > target.start_time
-                         AND other.reservation_id <> target.reservation_id
-                        JOIN reservation r ON r.reservation_id = other.reservation_id
-                        WHERE target.reservation_id = ?
-                          AND r.status IN ('Pending', 'Approved')
-                        """;
-                try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                    statement.setInt(1, reservationId);
-                    try (ResultSet resultSet = statement.executeQuery()) {
-                        return !(resultSet.next() && resultSet.getInt(1) > 0);
-                    }
-                }
-            }
-
+        if ("Classroom".equalsIgnoreCase(type)) {
             String sql = """
                     SELECT COUNT(*)
-                    FROM reservationitem target
-                    JOIN equipment_reservation ter
-                      ON ter.reservation_id = target.equipment_reservation_id
-                    JOIN reservationitem other
-                      ON other.equipment_id = target.equipment_id
-                     AND other.equipment_reservation_id <> target.equipment_reservation_id
-                    JOIN equipment_reservation oer
-                      ON oer.reservation_id = other.equipment_reservation_id
-                    JOIN reservation r ON r.reservation_id = oer.reservation_id
-                    JOIN equipment e ON e.equipment_id = target.equipment_id
-                    WHERE target.equipment_reservation_id = ?
+                    FROM classroom_reservation target
+                    JOIN classroom_reservation other
+                      ON other.classroom_id = target.classroom_id
+                     AND other.reservation_date = target.reservation_date
+                     AND other.start_time < target.end_time
+                     AND other.end_time > target.start_time
+                     AND other.reservation_id <> target.reservation_id
+                    JOIN reservation r ON r.reservation_id = other.reservation_id
+                    WHERE target.reservation_id = ?
                       AND r.status IN ('Pending', 'Approved')
-                      AND TIMESTAMP(oer.borrow_date, oer.borrow_time)
-                          < TIMESTAMP(ter.return_date, ter.return_time)
-                      AND TIMESTAMP(oer.return_date, oer.return_time)
-                          > TIMESTAMP(ter.borrow_date, ter.borrow_time)
-                    GROUP BY target.equipment_id, target.quantity, e.total_quantity
-                    HAVING SUM(other.quantity) + target.quantity > e.total_quantity
                     """;
-
             try (PreparedStatement statement = connection.prepareStatement(sql)) {
                 statement.setInt(1, reservationId);
                 try (ResultSet resultSet = statement.executeQuery()) {
-                    return !resultSet.next();
+                    return !(resultSet.next() && resultSet.getInt(1) > 0);
+                }
+            }
+        }
+
+        String sql = """
+                SELECT COUNT(*)
+                FROM reservationitem target
+                JOIN equipment_reservation ter
+                  ON ter.reservation_id = target.equipment_reservation_id
+                JOIN reservationitem other
+                  ON other.equipment_id = target.equipment_id
+                 AND other.equipment_reservation_id <> target.equipment_reservation_id
+                JOIN equipment_reservation oer
+                  ON oer.reservation_id = other.equipment_reservation_id
+                JOIN reservation r ON r.reservation_id = oer.reservation_id
+                JOIN equipment e ON e.equipment_id = target.equipment_id
+                WHERE target.equipment_reservation_id = ?
+                  AND r.status IN ('Pending', 'Approved')
+                  AND TIMESTAMP(oer.borrow_date, oer.borrow_time)
+                      < TIMESTAMP(ter.return_date, ter.return_time)
+                  AND TIMESTAMP(oer.return_date, oer.return_time)
+                      > TIMESTAMP(ter.borrow_date, ter.borrow_time)
+                GROUP BY target.equipment_id, target.quantity, e.total_quantity
+                HAVING SUM(other.quantity) + target.quantity > e.total_quantity
+                """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, reservationId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return !resultSet.next();
+            }
+        }
+    }
+
+    /**
+     * Locks the inventory rows one reservation holds, inside the caller's
+     * approval transaction. A booking that starts at the same moment waits on
+     * the same rows, so the two operations cannot interleave.
+     */
+    @Override
+    public void lockReservationResources(Connection connection, int reservationId)
+            throws SQLException {
+
+        if (connection == null) {
+            return;
+        }
+
+        String classroomSql = """
+                SELECT classroom_id
+                FROM classroom
+                WHERE classroom_id IN (
+                    SELECT classroom_id
+                    FROM classroom_reservation
+                    WHERE reservation_id = ?
+                )
+                FOR UPDATE
+                """;
+        try (PreparedStatement statement = connection.prepareStatement(classroomSql)) {
+            statement.setInt(1, reservationId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    // Reading the row is enough: FOR UPDATE holds the lock to commit.
+                }
+            }
+        }
+
+        String equipmentSql = """
+                SELECT equipment_id
+                FROM equipment
+                WHERE equipment_id IN (
+                    SELECT ri.equipment_id
+                    FROM reservationitem ri
+                    JOIN equipment_reservation er
+                      ON er.reservation_id = ri.equipment_reservation_id
+                    WHERE er.reservation_id = ?
+                )
+                ORDER BY equipment_id
+                FOR UPDATE
+                """;
+        try (PreparedStatement statement = connection.prepareStatement(equipmentSql)) {
+            statement.setInt(1, reservationId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    // Reading the row is enough: FOR UPDATE holds the lock to commit.
                 }
             }
         }

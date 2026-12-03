@@ -125,4 +125,39 @@ public interface ReservationDAO {
             LocalTime returnTime,
             List<ReservationItem> items
     ) throws SQLException;
+
+    /**
+     * Locks the classroom row and every equipment row a booking needs, inside
+     * the booking transaction. Two customers booking the same item then run one
+     * after the other, so the availability check and the insert cannot
+     * interleave and create two active reservations for one slot.
+     */
+    void lockBookingResources(
+            Connection connection,
+            Integer classroomId,
+            List<ReservationItem> items
+    ) throws SQLException;
+
+    /**
+     * Locks one reservation header row and returns it, or null when the record
+     * does not exist. Used by the approval transaction.
+     */
+    Reservation findByIdForUpdate(
+            Connection connection,
+            int reservationId
+    ) throws SQLException;
+
+    /**
+     * Status update for an approval transaction: it only applies when the
+     * stored status still equals the expected one, so a stale or concurrent
+     * review cannot overwrite another decision.
+     */
+    boolean updateReservationStatus(
+            Connection connection,
+            int reservationId,
+            String status,
+            String adminRemarks,
+            int reviewedBy,
+            String expectedStatus
+    ) throws SQLException;
 }

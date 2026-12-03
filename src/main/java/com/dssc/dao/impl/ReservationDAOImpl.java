@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 
 /**
  * SQL access for reservation headers and their two workflow child tables.
@@ -511,6 +512,119 @@ public class ReservationDAOImpl implements ReservationDAO {
         }
 
         return true;
+    }
+
+    // =========================================================
+    // ROW LOCKS (booking and approval transactions)
+    // =========================================================
+
+    /**
+     * Takes InnoDB row locks on the classroom and on every requested equipment
+     * row, inside the caller's transaction. Equipment ids are locked in
+     * ascending order so two mixed bookings acquire the same rows in the same
+     * order.
+     *
+     * Why this matters: the availability queries below are plain SELECTs. Two
+     * transactions that run the check at the same time both see a free slot and
+     * both insert. Locking the inventory row first makes the second transaction
+     * wait until the first commits, and its check then sees the new record.
+     */
+    @Override
+    public void lockBookingResources(
+            Connection connection, Integer classroomId, List<ReservationItem> items)
+            throws SQLException {
+
+        if (connection == null) {
+            return;
+        }
+
+        if (classroomId != null && classroomId > 0) {
+            lockRow(connection,
+                    "SELECT classroom_id FROM classroom WHERE classroom_id = ? FOR UPDATE",
+                    classroomId);
+        }
+
+        TreeSet<Integer> equipmentIds = new TreeSet<>();
+        if (items != null) {
+            for (ReservationItem item : items) {
+                if (item != null && item.getEquipmentId() > 0) {
+                    equipmentIds.add(item.getEquipmentId());
+                }
+            }
+        }
+
+        for (int equipmentId : equipmentIds) {
+            lockRow(connection,
+                    "SELECT equipment_id FROM equipment WHERE equipment_id = ? FOR UPDATE",
+                    equipmentId);
+        }
+    }
+
+    private void lockRow(Connection connection, String sql, int id) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, id);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                // Reading the row is enough: FOR UPDATE holds the lock to commit.
+                resultSet.next();
+            }
+        }
+    }
+
+    @Override
+    public Reservation findByIdForUpdate(Connection connection, int reservationId)
+            throws SQLException {
+
+        String sql = """
+                SELECT reservation_id, reservation_code, user_id, reservation_type,
+                       purpose, status, admin_remarks
+                FROM reservation
+                WHERE reservation_id = ?
+                FOR UPDATE
+                """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, reservationId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (!resultSet.next()) {
+                    return null;
+                }
+                Reservation reservation = new Reservation();
+                reservation.setReservationId(resultSet.getInt("reservation_id"));
+                reservation.setReservationCode(resultSet.getString("reservation_code"));
+                reservation.setUserId(resultSet.getInt("user_id"));
+                reservation.setReservationType(resultSet.getString("reservation_type"));
+                reservation.setPurpose(resultSet.getString("purpose"));
+                reservation.setStatus(resultSet.getString("status"));
+                reservation.setAdminRemarks(resultSet.getString("admin_remarks"));
+                return reservation;
+            }
+        }
+    }
+
+    @Override
+    public boolean updateReservationStatus(
+            Connection connection, int reservationId, String status,
+            String adminRemarks, int reviewedBy, String expectedStatus)
+            throws SQLException {
+
+        String sql = """
+                UPDATE reservation
+                SET status = ?,
+                    admin_remarks = ?,
+                    reviewed_by = ?,
+                    reviewed_at = CURRENT_TIMESTAMP
+                WHERE reservation_id = ?
+                  AND status = ?
+                """;
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, status);
+            statement.setString(2, adminRemarks);
+            statement.setInt(3, reviewedBy);
+            statement.setInt(4, reservationId);
+            statement.setString(5, expectedStatus);
+            return statement.executeUpdate() == 1;
+        }
     }
 
     // =========================================================

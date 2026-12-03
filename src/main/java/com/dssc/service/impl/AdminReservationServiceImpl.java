@@ -3,12 +3,14 @@ package com.dssc.service.impl;
 import com.dssc.dao.AdminDAO;
 import com.dssc.dao.ReservationDAO;
 import com.dssc.dao.ReservationItemDAO;
+import com.dssc.database.DatabaseConnection;
 import com.dssc.model.DashboardStatistics;
 import com.dssc.model.OperationResult;
 import com.dssc.model.Reservation;
 import com.dssc.model.ReservationItem;
 import com.dssc.service.AdminReservationService;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -59,32 +61,83 @@ public class AdminReservationServiceImpl implements AdminReservationService {
         return adminDAO.getStatistics();
     }
 
+    /**
+     * Approves one pending reservation as a single transaction: lock the
+     * reservation row, lock its classroom or equipment rows, re-check
+     * availability, then flip the status only while it is still Pending.
+     *
+     * The row locks make approval serialise with a booking that targets the
+     * same room or stock, and the conditional UPDATE makes sure two reviewers
+     * can never turn one row into two conflicting approvals.
+     */
     @Override
     public OperationResult approve(int reservationId, int adminId, String remarks) {
 
-        try {
-            Reservation reservation = reservationDAO.findById(reservationId);
-            if (reservation == null) {
-                return OperationResult.failure("The reservation could not be found.");
-            }
-            if (!"Pending".equalsIgnoreCase(reservation.getStatus())) {
+        try (Connection connection = DatabaseConnection.getConnection()) {
+
+            boolean originalAutoCommit = connection.getAutoCommit();
+            int originalIsolation = connection.getTransactionIsolation();
+
+            try {
+                connection.setAutoCommit(false);
+                connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+
+                Reservation reservation = reservationDAO.findByIdForUpdate(connection, reservationId);
+                if (reservation == null) {
+                    connection.rollback();
+                    return OperationResult.failure("The reservation could not be found.");
+                }
+                if (!"Pending".equalsIgnoreCase(reservation.getStatus())) {
+                    connection.rollback();
+                    return OperationResult.failure(
+                            "Only pending reservations can be approved.");
+                }
+
+                adminDAO.lockReservationResources(connection, reservationId);
+
+                if (!adminDAO.isStillAvailable(connection, reservationId)) {
+                    connection.rollback();
+                    String reason = "Equipment".equalsIgnoreCase(reservation.getReservationType())
+                            ? "Stock re-check failed: some equipment is no longer available."
+                            : "Availability re-check failed: the classroom is already booked.";
+                    return OperationResult.failure(reason);
+                }
+
+                boolean updated = reservationDAO.updateReservationStatus(
+                        connection, reservationId, "Approved",
+                        normalise(remarks), adminId, "Pending");
+
+                if (!updated) {
+                    connection.rollback();
+                    return OperationResult.failure(
+                            "Failed to approve the reservation. Please try again.");
+                }
+
+                connection.commit();
+                return OperationResult.success("Reservation approved successfully.");
+
+            } catch (SQLException exception) {
+
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackError) {
+                    exception.addSuppressed(rollbackError);
+                }
+
+                System.err.println("Approval error: " + exception.getMessage());
                 return OperationResult.failure(
-                        "Only pending reservations can be approved.");
+                        "Failed to approve the reservation. Please try again.");
+
+            } finally {
+
+                try {
+                    connection.setAutoCommit(originalAutoCommit);
+                    connection.setTransactionIsolation(originalIsolation);
+                } catch (SQLException exception) {
+                    System.err.println(
+                            "Error restoring connection settings: " + exception.getMessage());
+                }
             }
-
-            if (!adminDAO.isStillAvailable(reservationId)) {
-                String reason = reservation.isEquipmentReservation()
-                        ? "Stock re-check failed: some equipment is no longer available."
-                        : "Availability re-check failed: the classroom is already booked.";
-                return OperationResult.failure(reason);
-            }
-
-            boolean updated = reservationDAO.updateReservationStatus(
-                    reservationId, "Approved", normalise(remarks), adminId);
-
-            return updated
-                    ? OperationResult.success("Reservation approved successfully.")
-                    : OperationResult.failure("Failed to approve the reservation. Please try again.");
 
         } catch (SQLException exception) {
             System.err.println("Approval error: " + exception.getMessage());

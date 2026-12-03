@@ -108,6 +108,10 @@ Availability rules
   overlapping `Pending`/`Approved` reservations. Stock is never stored twice.
 * `Rejected` and `Cancelled` release resources automatically.
 * Approving re-checks while excluding the record itself.
+* A booking locks the classroom or equipment row while it re-checks and inserts,
+  and approval locks the reservation plus its resources and only flips a row
+  that is still `Pending`. Two customers submitting at the same instant cannot
+  both win the same slot or over-commit stock.
 
 Passwords are salted PBKDF2-SHA256 hashes (`pbkdf2$iterations$salt$hash`).
 Existing plain-text rows are accepted once and upgraded on the next login.
@@ -191,6 +195,10 @@ Additional suites:
 * `DumpImportTest` — drops the database, imports only
   `database/dumps/dssc_reservation_db.sql`, then checks the 11 tables, the
   view, seed counts and the seeded administrator sign-in.
+* `ReservationConflictConcurrencyTest` — runs the booking and approval services
+  from two threads at once: exactly one of two simultaneous classroom bookings
+  is stored, simultaneous equipment requests never exceed the stock, and two
+  overlapping records are never both approved.
 * `UiSmokeTest` — starts the JavaFX toolkit headlessly (Monocle) and loads all
   14 main screens with their controllers, CSS and database calls.
 * `UiInteractionTest` — drives the real controls headlessly (Monocle), pressing
@@ -242,6 +250,7 @@ Latest local results (MySQL 8.0.45, JDK 21.0.13, JavaFX 21.0.13):
 | Fresh install | 20 / 20 passed |
 | Import-only dump | 24 / 24 passed |
 | Migration + database/application integration | 92 / 92 passed |
+| Reservation conflict concurrency (two threads) | 9 / 9 passed |
 | Headless JavaFX screen load | 14 / 14 passed |
 | Headless JavaFX interaction (clicks + database rows) | 95 / 95 passed |
 

@@ -3,6 +3,7 @@ package com.dssc.dao;
 import com.dssc.model.DashboardStatistics;
 import com.dssc.model.LookupItem;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -30,4 +31,19 @@ public interface AdminDAO {
      * @return true when the classroom slot or the equipment stock is still free
      */
     boolean isStillAvailable(int reservationId) throws SQLException;
+
+    /**
+     * Same re-check, run inside the caller's approval transaction so the check
+     * and the status change are one atomic step.
+     *
+     * @return true when the classroom slot or the equipment stock is still free
+     */
+    boolean isStillAvailable(Connection connection, int reservationId) throws SQLException;
+
+    /**
+     * Locks the inventory rows a reservation holds (classroom or equipment) for
+     * the duration of the approval transaction.
+     */
+    void lockReservationResources(Connection connection, int reservationId)
+            throws SQLException;
 }

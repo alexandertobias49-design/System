@@ -152,9 +152,23 @@ public class ReservationServiceImpl implements ReservationService {
         try (Connection connection = DatabaseConnection.getConnection()) {
 
             boolean originalAutoCommit = connection.getAutoCommit();
+            int originalIsolation = connection.getTransactionIsolation();
 
             try {
                 connection.setAutoCommit(false);
+                connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+
+                /*
+                 * Lock the classroom / equipment rows before the final check.
+                 * A second customer booking the same item now waits for this
+                 * transaction to commit, and the check below then sees the new
+                 * record instead of an empty slot.
+                 */
+                reservationDAO.lockBookingResources(
+                        connection,
+                        reservation.getClassroomId(),
+                        safeItems
+                );
 
                 /*
                  * Final availability check is performed again
@@ -231,6 +245,7 @@ public class ReservationServiceImpl implements ReservationService {
 
                 try {
                     connection.setAutoCommit(originalAutoCommit);
+                    connection.setTransactionIsolation(originalIsolation);
 
                 } catch (SQLException e) {
                     System.err.println(
@@ -749,9 +764,31 @@ public class ReservationServiceImpl implements ReservationService {
         try (Connection connection = DatabaseConnection.getConnection()) {
 
             boolean originalAutoCommit = connection.getAutoCommit();
+            int originalIsolation = connection.getTransactionIsolation();
 
             try {
                 connection.setAutoCommit(false);
+                connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+
+                /*
+                 * Lock every resource of the request before checking it, so a
+                 * classroom and its equipment cannot be taken by another
+                 * customer between the check and the insert.
+                 */
+                for (ReservationBooking booking : bookings) {
+
+                    Reservation lockedReservation = booking.getReservation();
+
+                    reservationDAO.lockBookingResources(
+                            connection,
+                            booking.isClassroomBooking()
+                                    ? lockedReservation.getClassroomId()
+                                    : null,
+                            booking.isEquipmentBooking()
+                                    ? booking.getItems()
+                                    : List.of()
+                    );
+                }
 
                 // Final availability check inside the transaction.
                 for (ReservationBooking booking : bookings) {
@@ -811,6 +848,7 @@ public class ReservationServiceImpl implements ReservationService {
 
                 try {
                     connection.setAutoCommit(originalAutoCommit);
+                    connection.setTransactionIsolation(originalIsolation);
 
                 } catch (SQLException e) {
                     System.err.println(
