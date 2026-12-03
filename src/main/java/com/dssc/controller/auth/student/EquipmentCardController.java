@@ -1,6 +1,8 @@
 
 package com.dssc.controller.auth.student;
 
+import com.dssc.dao.EquipmentDAO;
+import com.dssc.dao.impl.EquipmentDAOImpl;
 import com.dssc.model.Equipment;
 import com.dssc.service.ImageService;
 import com.dssc.service.impl.ImageServiceImpl;
@@ -12,6 +14,10 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 
 import javafx.event.ActionEvent;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 
 public class EquipmentCardController {
@@ -52,6 +58,8 @@ public class EquipmentCardController {
     private StudentDashboardController dashboardController;
 
     private final ImageService imageService = new ImageServiceImpl();
+
+    private final EquipmentDAO equipmentDAO = new EquipmentDAOImpl();
 
 
     public void setDashboardController(
@@ -95,21 +103,55 @@ public class EquipmentCardController {
         );
 
         // ======================================================
-        // AVAILABILITY
+        // AVAILABILITY (units left for today)
         // ======================================================
 
-        equipmentAvailableLabel.setText(
-                "Total Stock: " + equipment.getTotalQuantity()
-        );
+        Integer availableToday = availableToday(equipment);
+
+        if (availableToday != null) {
+
+            equipmentAvailableLabel.setText(
+                    "Available: " + availableToday
+                            + " of " + equipment.getTotalQuantity()
+            );
+
+        } else {
+
+            equipmentAvailableLabel.setText(
+                    "Total Stock: " + equipment.getTotalQuantity()
+            );
+        }
 
         // ======================================================
         // STATUS TEXT AND BADGE COLOR
         // ======================================================
 
-        String equipmentStatus = equipment.getStatus();
+        boolean active = "Active".equalsIgnoreCase(equipment.getStatus());
+        boolean soldOut = active
+                && availableToday != null
+                && availableToday <= 0;
+        boolean unavailable = !active || soldOut;
+        boolean lowStock = !unavailable
+                && availableToday != null
+                && availableToday < equipment.getTotalQuantity();
 
-        if (equipmentStatus == null || equipmentStatus.isBlank()) {
+        String equipmentStatus;
+        String badgeClass;
+
+        if (unavailable) {
+
             equipmentStatus = "Unavailable";
+            badgeClass = "badge-unavailable";
+
+        } else if (lowStock) {
+
+            equipmentStatus = "Low Stock";
+            badgeClass = "badge-lowstock";
+
+        } else {
+
+            equipmentStatus = "Available";
+            badgeClass = "badge-available";
         }
 
         equipmentStatusLabel.setText(equipmentStatus);
@@ -124,26 +166,10 @@ public class EquipmentCardController {
                 "status-unavailable"
         );
 
-        // Normalize status text
-        String normalizedStatus = equipmentStatus
-                .trim()
-                .toLowerCase();
+        equipmentStatusLabel.getStyleClass().add(badgeClass);
 
-        // Apply correct badge class
-        switch (normalizedStatus) {
-
-            case "available" -> equipmentStatusLabel.getStyleClass()
-                    .add("badge-available");
-
-            case "unavailable" -> equipmentStatusLabel.getStyleClass()
-                    .add("badge-unavailable");
-
-            case "low stock", "lowstock" -> equipmentStatusLabel.getStyleClass()
-                    .add("badge-lowstock");
-
-            default -> equipmentStatusLabel.getStyleClass()
-                    .add("badge-lowstock");
-        }
+        // Nothing left to borrow: the card cannot be added to a reservation.
+        addToReservationButton.setDisable(unavailable);
 
         // ======================================================
         // EQUIPMENT IMAGE
@@ -158,6 +184,33 @@ public class EquipmentCardController {
 
         viewDetailsButton.setUserData(equipmentCode);
         addToReservationButton.setUserData(equipmentCode);
+    }
+
+    // ==========================================================
+    // AVAILABILITY FOR TODAY
+    // ==========================================================
+
+    /** @return remaining units for today, or null when it cannot be read. */
+    private Integer availableToday(Equipment equipment) {
+
+        try {
+
+            return equipmentDAO.getAvailableQuantity(
+                    equipment.getEquipmentId(),
+                    LocalDate.now(),
+                    LocalTime.MIN,
+                    LocalTime.MAX
+            );
+
+        } catch (SQLException exception) {
+
+            System.err.println(
+                    "Failed to read equipment availability: "
+                            + equipment.getEquipmentId()
+            );
+
+            return null;
+        }
     }
 
     // ==========================================================
@@ -211,6 +264,11 @@ public class EquipmentCardController {
     private void handleAddToReservation(ActionEvent event) {
 
         if (equipment == null || dashboardController == null) {
+            return;
+        }
+
+        // Fully booked / inactive equipment can never be added.
+        if (addToReservationButton.isDisable()) {
             return;
         }
 
