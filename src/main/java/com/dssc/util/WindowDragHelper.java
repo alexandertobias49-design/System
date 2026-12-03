@@ -1,13 +1,17 @@
 package com.dssc.util;
 
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Cursor;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ButtonBase;
 import javafx.scene.control.ComboBoxBase;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -32,10 +36,6 @@ public class WindowDragHelper {
 
     /** Thickness of the invisible resize border around the window. */
     private static final double RESIZE_MARGIN = 6;
-
-    /** The window state the user last asked for, per stage. */
-    private static final Map<Stage, Boolean> MAXIMIZED_INTENT = new WeakHashMap<>();
-    private static final Map<Stage, Boolean> FULL_SCREEN_INTENT = new WeakHashMap<>();
 
     private enum Edge {
         NONE, TOP, BOTTOM, LEFT, RIGHT, TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
@@ -102,7 +102,7 @@ public class WindowDragHelper {
             // full-screen window must not be dragged out of place.
             dragging = event.getSceneY() < HEADER_HEIGHT
                     && !stage.isFullScreen()
-                    && !stage.isMaximized();
+                    && !isMaximized(stage);
 
             dragX = event.getScreenX() - stage.getX();
             dragY = event.getScreenY() - stage.getY();
@@ -134,7 +134,7 @@ public class WindowDragHelper {
 
     private Edge edgeAt(Scene scene, Stage stage, MouseEvent event) {
 
-        if (stage.isMaximized() || stage.isFullScreen() || !stage.isResizable()) {
+        if (isMaximized(stage) || stage.isFullScreen() || !stage.isResizable()) {
             return Edge.NONE;
         }
 
@@ -243,6 +243,67 @@ public class WindowDragHelper {
     // MAXIMIZE / FULL SCREEN STATE
     // =========================================================
 
+    /** Window bounds to go back to when a maximized window is restored. */
+    private record Bounds(double x, double y, double width, double height) {
+    }
+
+    /**
+     * The window state the user last asked for, per stage.
+     *
+     * The sequence is tracked here instead of in the stage, because an
+     * undecorated stage reports isMaximized() inconsistently after its scene
+     * is replaced: the flag can stay true while the window is visibly
+     * restored, and then the maximize button has nothing to toggle.
+     */
+    private static final Map<Stage, Bounds> NORMAL_BOUNDS = new WeakHashMap<>();
+    private static final Map<Stage, Boolean> MAXIMIZED_STATE = new WeakHashMap<>();
+    private static final Map<Stage, Boolean> FULL_SCREEN_STATE = new WeakHashMap<>();
+
+    private static final double DEFAULT_WIDTH = 1190;
+    private static final double DEFAULT_HEIGHT = 650;
+    private static final double MINIMUM_WIDTH = 480;
+    private static final double MINIMUM_HEIGHT = 360;
+
+    /**
+     * Swaps the window content without resizing, recentring or un-maximizing
+     * the window. Every screen switch (login to registration, login to
+     * dashboard, logout) goes through here.
+     */
+    public static void replaceContent(Stage stage, Parent root) {
+
+        if (stage == null || root == null) {
+            return;
+        }
+
+        Rectangle2D screen = screenBounds(stage);
+
+        double width = stage.getWidth() > 0
+                ? stage.getWidth()
+                : DEFAULT_WIDTH;
+        double height = stage.getHeight() > 0
+                ? stage.getHeight()
+                : DEFAULT_HEIGHT;
+
+        // Never grow the window past the screen it sits on.
+        width = Math.max(MINIMUM_WIDTH, Math.min(width, screen.getWidth()));
+        height = Math.max(MINIMUM_HEIGHT, Math.min(height, screen.getHeight()));
+
+        Scene scene = new Scene(root, width, height);
+
+        new WindowDragHelper().makeDraggable(scene, stage);
+
+        stage.setScene(scene);
+        stage.setWidth(width);
+        stage.setHeight(height);
+
+        restoreState(stage);
+    }
+
+    /** True when the user maximized the window with the title-bar button. */
+    public static boolean isMaximized(Stage stage) {
+        return stage != null && Boolean.TRUE.equals(MAXIMIZED_STATE.get(stage));
+    }
+
     /** Maximize / restore, remembering the choice for later screen switches. */
     public static void toggleMaximize(Stage stage) {
 
@@ -250,18 +311,77 @@ public class WindowDragHelper {
             return;
         }
 
-        boolean maximize = !stage.isMaximized();
+        if (isMaximized(stage)) {
+            restoreDown(stage);
+        } else {
+            maximize(stage);
+        }
+    }
 
-        MAXIMIZED_INTENT.put(stage, maximize);
+    private static void maximize(Stage stage) {
 
-        if (maximize) {
-            FULL_SCREEN_INTENT.put(stage, false);
-            if (stage.isFullScreen()) {
-                stage.setFullScreen(false);
-            }
+        if (stage.isFullScreen()) {
+            stage.setFullScreen(false);
         }
 
-        stage.setMaximized(maximize);
+        if (!isMaximized(stage)) {
+            NORMAL_BOUNDS.put(stage, new Bounds(
+                    stage.getX(),
+                    stage.getY(),
+                    stage.getWidth(),
+                    stage.getHeight()
+            ));
+        }
+
+        MAXIMIZED_STATE.put(stage, true);
+        FULL_SCREEN_STATE.put(stage, false);
+
+        applyMaximizedBounds(stage);
+    }
+
+    private static void restoreDown(Stage stage) {
+
+        MAXIMIZED_STATE.put(stage, false);
+
+        Bounds saved = NORMAL_BOUNDS.get(stage);
+
+        if (saved == null) {
+            stage.centerOnScreen();
+            return;
+        }
+
+        stage.setX(saved.x());
+        stage.setY(saved.y());
+        stage.setWidth(saved.width());
+        stage.setHeight(saved.height());
+    }
+
+    /**
+     * Fills the screen the window sits on. The visual bounds keep the taskbar
+     * visible, which is what the normal OS maximize button does.
+     */
+    private static void applyMaximizedBounds(Stage stage) {
+
+        Rectangle2D screen = screenBounds(stage);
+
+        stage.setX(screen.getMinX());
+        stage.setY(screen.getMinY());
+        stage.setWidth(screen.getWidth());
+        stage.setHeight(screen.getHeight());
+    }
+
+    private static Rectangle2D screenBounds(Stage stage) {
+
+        double width = Math.max(stage.getWidth(), 1);
+        double height = Math.max(stage.getHeight(), 1);
+
+        Rectangle2D window =
+                new Rectangle2D(stage.getX(), stage.getY(), width, height);
+
+        List<Screen> screens = Screen.getScreensForRectangle(window);
+        Screen screen = screens.isEmpty() ? Screen.getPrimary() : screens.get(0);
+
+        return screen.getVisualBounds();
     }
 
     /** Enter / leave full screen, remembering the choice as well. */
@@ -273,13 +393,10 @@ public class WindowDragHelper {
 
         boolean fullScreen = !stage.isFullScreen();
 
-        FULL_SCREEN_INTENT.put(stage, fullScreen);
+        FULL_SCREEN_STATE.put(stage, fullScreen);
 
         if (fullScreen) {
-            MAXIMIZED_INTENT.put(stage, false);
-            if (stage.isMaximized()) {
-                stage.setMaximized(false);
-            }
+            MAXIMIZED_STATE.put(stage, false);
         }
 
         stage.setFullScreen(fullScreen);
@@ -296,15 +413,15 @@ public class WindowDragHelper {
             return;
         }
 
-        if (Boolean.TRUE.equals(FULL_SCREEN_INTENT.get(stage))) {
+        if (Boolean.TRUE.equals(FULL_SCREEN_STATE.get(stage))) {
             if (!stage.isFullScreen()) {
                 stage.setFullScreen(true);
             }
             return;
         }
 
-        if (Boolean.TRUE.equals(MAXIMIZED_INTENT.get(stage)) && !stage.isMaximized()) {
-            stage.setMaximized(true);
+        if (isMaximized(stage)) {
+            applyMaximizedBounds(stage);
         }
     }
 }

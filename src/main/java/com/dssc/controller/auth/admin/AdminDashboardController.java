@@ -198,13 +198,10 @@ public class AdminDashboardController {
             Parent root = FXMLLoader.load(getClass().getResource("/com.dssc/view/auth/Login.fxml"));
             Stage stage = getStage(event);
             if (stage != null) {
-                Scene scene = new Scene(root);
-                new WindowDragHelper().makeDraggable(scene, stage);
-                stage.setScene(scene);
                 // The login screen is wider than the admin shell.
                 stage.setMinWidth(1140);
                 stage.setMinHeight(650);
-                stage.centerOnScreen();
+                WindowDragHelper.replaceContent(stage, root);
             }
         } catch (Exception exception) {
             System.err.println("Unable to return to the login screen.");

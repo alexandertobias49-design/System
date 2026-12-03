@@ -20,7 +20,6 @@ import javafx.stage.Stage;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import java.io.IOException;
 
 public class RegistrationController {
@@ -151,14 +150,7 @@ public class RegistrationController {
             Stage stage = getStage(event);
 
             if (stage != null) {
-                Scene scene = new Scene(root);
-
-                new WindowDragHelper()
-                        .makeDraggable(scene, stage);
-
-                stage.setScene(scene);
-                stage.centerOnScreen();
-                WindowDragHelper.restoreState(stage);
+                WindowDragHelper.replaceContent(stage, root);
             }
 
         } catch (IOException | RuntimeException e) {

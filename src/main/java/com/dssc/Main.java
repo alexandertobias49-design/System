@@ -37,7 +37,7 @@ public class Main extends Application {
         WindowDragHelper dragHelper = new WindowDragHelper();
         dragHelper.makeDraggable(scene, stage);
         scene.setOnKeyPressed(e -> {
-            if (e.getCode() == KeyCode.F11) stage.setFullScreen(!stage.isFullScreen());
+            if (e.getCode() == KeyCode.F11) WindowDragHelper.toggleFullScreen(stage);
         });
         stage.initStyle(StageStyle.UNDECORATED);
 
