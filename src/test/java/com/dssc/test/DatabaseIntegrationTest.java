@@ -401,6 +401,38 @@ public final class DatabaseIntegrationTest {
                                 pastClassroom, List.of()))));
 
         // --------------------------------------------------------------
+        // 6b. A classroom and equipment are never reserved together
+        // --------------------------------------------------------------
+        Reservation mixedClassroom = new Reservation();
+        mixedClassroom.setReservationCode("TSTM-" + shortId());
+        mixedClassroom.setUserId(studentId);
+        mixedClassroom.setClassroomId(roomId);
+        mixedClassroom.setReservationDate(TOMORROW);
+        mixedClassroom.setStartTime(LocalTime.of(15, 0));
+        mixedClassroom.setEndTime(LocalTime.of(17, 0));
+        mixedClassroom.setPurpose("Classroom and equipment in one transaction.");
+
+        Reservation mixedEquipment = new Reservation();
+        mixedEquipment.setReservationCode("TSTM-E-" + shortId());
+        mixedEquipment.setUserId(studentId);
+        mixedEquipment.setPurpose("Classroom and equipment in one transaction.");
+        mixedEquipment.setEquipmentBorrowDate(TOMORROW);
+        mixedEquipment.setEquipmentBorrowTime(LocalTime.of(15, 0));
+        mixedEquipment.setReturnDate(TOMORROW);
+        mixedEquipment.setReturnTime(LocalTime.of(17, 0));
+
+        check("classroom + equipment in one transaction rejected",
+                !reservationService.createBookings(List.of(
+                        new ReservationBooking(ReservationBooking.Kind.CLASSROOM,
+                                mixedClassroom, List.of()),
+                        new ReservationBooking(ReservationBooking.Kind.EQUIPMENT,
+                                mixedEquipment, List.of(new ReservationItem(1, 1))))));
+        check("no record stored for the mixed request",
+                scalarInt("SELECT COUNT(*) FROM reservation WHERE reservation_code IN ('"
+                        + mixedClassroom.getReservationCode() + "', '"
+                        + mixedEquipment.getReservationCode() + "')") == 0);
+
+        // --------------------------------------------------------------
         // 7. Equipment-only workflow (no classroom, no event schedule)
         // --------------------------------------------------------------
         Reservation equipmentReservation = new Reservation();

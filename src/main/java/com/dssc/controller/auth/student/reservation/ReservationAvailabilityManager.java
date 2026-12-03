@@ -88,6 +88,19 @@ public class ReservationAvailabilityManager {
                 cartItems
         );
 
+        // A classroom and equipment selected together are never checked.
+        if (modeFactory.isMixedSelection(request)) {
+
+            setAvailability(
+                    false,
+                    "✗ Choose only one",
+                    ReservationModeFactory.MIXED_SELECTION_MESSAGE
+            );
+
+            disableSubmitButton();
+            return;
+        }
+
         ReservationMode mode = modeFactory.forRequest(request);
 
         if (mode == null) {

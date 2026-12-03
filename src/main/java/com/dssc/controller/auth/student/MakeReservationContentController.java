@@ -11,6 +11,7 @@ import com.dssc.service.ReservationService;
 import com.dssc.service.impl.ClassroomServiceImpl;
 import com.dssc.service.impl.EquipmentServiceImpl;
 import com.dssc.service.impl.ReservationServiceImpl;
+import com.dssc.service.reservation.ReservationModeFactory;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -295,6 +296,12 @@ public class MakeReservationContentController {
     @FXML
     private void handleChangeClassroom() {
 
+        // One reservation holds either a classroom or equipment, never both.
+        if (!cartItems.isEmpty()) {
+            setStatus(ReservationModeFactory.MIXED_SELECTION_MESSAGE, true);
+            return;
+        }
+
         if (dashboardController == null) {
             setStatus("Unable to open Classroom List.", true);
             return;
@@ -308,9 +315,18 @@ public class MakeReservationContentController {
     }
 
     public void setSelectedClassroom(Classroom classroom) {
-        if (classroom != null) {
-            applySelectedClassroom(classroom);
+
+        if (classroom == null) {
+            return;
         }
+
+        // The equipment cart has to be emptied before a classroom is added.
+        if (!cartItems.isEmpty()) {
+            setStatus(ReservationModeFactory.MIXED_SELECTION_MESSAGE, true);
+            return;
+        }
+
+        applySelectedClassroom(classroom);
     }
 
     private void applySelectedClassroom(Classroom classroom) {
@@ -590,6 +606,12 @@ public class MakeReservationContentController {
     @FXML
     private void handleAddEquipment() {
 
+        // A classroom is already selected: equipment cannot be added as well.
+        if (selectedClassroom != null) {
+            setStatus(ReservationModeFactory.MIXED_SELECTION_MESSAGE, true);
+            return;
+        }
+
         if (dashboardController == null) {
             setStatus("Unable to open Equipment List.", true);
             return;
@@ -613,6 +635,12 @@ public class MakeReservationContentController {
     private boolean addEquipmentToCart(Equipment equipment) {
 
         if (equipmentCartManager == null) {
+            return false;
+        }
+
+        // Equipment cannot be added while a classroom is selected.
+        if (selectedClassroom != null) {
+            setStatus(ReservationModeFactory.MIXED_SELECTION_MESSAGE, true);
             return false;
         }
 

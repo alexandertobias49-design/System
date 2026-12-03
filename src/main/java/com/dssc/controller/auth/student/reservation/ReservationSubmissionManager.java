@@ -110,6 +110,14 @@ public class ReservationSubmissionManager {
                     cartItems
             );
 
+            // A classroom and equipment cannot be reserved together.
+            if (modeFactory.isMixedSelection(request)) {
+                errorStatus.accept(
+                        ReservationModeFactory.MIXED_SELECTION_MESSAGE
+                );
+                return;
+            }
+
             ReservationMode mode = modeFactory.forRequest(request);
 
             if (mode == null) {
@@ -119,8 +127,7 @@ public class ReservationSubmissionManager {
                 return;
             }
 
-            // 6. Build the records to store.
-            //    Classroom + Equipment becomes two separate records.
+            // 6. Build the single record to store.
             List<ReservationBooking> bookings =
                     mode.buildBookings(request);
 

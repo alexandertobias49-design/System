@@ -125,6 +125,18 @@ public class ReservationServiceImpl implements ReservationService {
                         ? List.of()
                         : new ArrayList<>(items);
 
+        // A classroom and equipment are never stored in the same reservation.
+        if (reservation != null
+                && reservation.getClassroomId() != null
+                && !safeItems.isEmpty()) {
+
+            System.err.println(
+                    "A reservation cannot hold a classroom and equipment together."
+            );
+
+            return false;
+        }
+
         // Validate reservation before opening a transaction.
         if (!isValidReservation(reservation, safeItems)) {
             return false;
@@ -751,6 +763,27 @@ public class ReservationServiceImpl implements ReservationService {
 
         if (bookings == null || bookings.isEmpty()) {
             return false;
+        }
+
+        /*
+         * One transaction stores one kind of resource only: a classroom or
+         * equipment. Mixing them would create the combined reservation the
+         * Make Reservation form no longer allows.
+         */
+        ReservationBooking.Kind kind = bookings.get(0) == null
+                ? null
+                : bookings.get(0).getKind();
+
+        for (ReservationBooking booking : bookings) {
+
+            if (booking == null || booking.getKind() != kind) {
+
+                System.err.println(
+                        "A reservation transaction cannot mix classroom and equipment bookings."
+                );
+
+                return false;
+            }
         }
 
         // Validate every record before opening a transaction.

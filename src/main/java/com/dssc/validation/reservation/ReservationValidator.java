@@ -14,8 +14,9 @@ import java.util.List;
  * Entry point for form validation.
  *
  * It no longer contains the rules itself. It picks the correct
- * ReservationMode (Classroom Only, Equipment Only, or
- * Classroom + Equipment) and lets that mode validate the request.
+ * ReservationMode (Classroom Only or Equipment Only) and lets that mode
+ * validate the request. A classroom and equipment selected together are
+ * rejected: one reservation reserves only one kind of resource.
  */
 public class ReservationValidator {
 
@@ -47,6 +48,10 @@ public class ReservationValidator {
                 purpose,
                 cartItems
         );
+
+        if (modeFactory.isMixedSelection(request)) {
+            return ReservationModeFactory.MIXED_SELECTION_MESSAGE;
+        }
 
         ReservationMode mode = modeFactory.forRequest(request);
 

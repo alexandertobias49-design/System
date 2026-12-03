@@ -20,8 +20,10 @@ table header, but never share schedule data:
 | Classroom | classroom, date, start time, end time, purpose | `reservation` + `classroom_reservation` |
 | Equipment | one or more equipment items with quantities, borrow date/time, return date/time, purpose | `reservation` + `equipment_reservation` + `reservationitem` |
 
-A user who books a room **and** equipment creates **two separate records**, each
-with its own code, status, review and history. There is no combined record.
+One reservation reserves exactly one kind of resource: **a classroom or
+equipment, never both in the same reservation**. The Make Reservation form
+rejects a classroom that is selected together with equipment in the cart and
+asks the student to keep only one of the two, so there is no combined record.
 
 Roles:
 
@@ -249,7 +251,7 @@ Latest local results (MySQL 8.0.45, JDK 21.0.13, JavaFX 21.0.13):
 | --- | --- |
 | Fresh install | 20 / 20 passed |
 | Import-only dump | 24 / 24 passed |
-| Migration + database/application integration | 92 / 92 passed |
+| Migration + database/application integration | 94 / 94 passed |
 | Reservation conflict concurrency (two threads) | 9 / 9 passed |
 | Headless JavaFX screen load | 14 / 14 passed |
 | Headless JavaFX interaction (clicks + database rows) | 95 / 95 passed |
