@@ -175,6 +175,28 @@ public class AdminReservationServiceImpl implements AdminReservationService {
     }
 
     @Override
+    public OperationResult updateRemarks(int reservationId, int adminId, String remarks) {
+
+        try {
+            Reservation reservation = reservationDAO.findById(reservationId);
+            if (reservation == null) {
+                return OperationResult.failure("The reservation could not be found.");
+            }
+
+            boolean updated = reservationDAO.updateReservationStatus(
+                    reservationId, reservation.getStatus(), normalise(remarks), adminId);
+
+            return updated
+                    ? OperationResult.success("Admin remarks saved.")
+                    : OperationResult.failure("Failed to save the admin remarks.");
+
+        } catch (SQLException exception) {
+            System.err.println("Remarks update error: " + exception.getMessage());
+            return OperationResult.failure("Failed to save the admin remarks.");
+        }
+    }
+
+    @Override
     public OperationResult cancel(int reservationId, int adminId, String remarks) {
 
         try {

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Approval result dialog (visual style reference: modern approve result modal).
+  Shown after Approve succeeds on Reservation Management; replaces the default
+  system Alert ("Reservation approved successfully.") with a themed card over a
+  dimmed, blurred screen. The optional Admin Remarks typed here are saved for
+  the reservation when the administrator presses OK.
+  fx:controller -> com.dssc.controller.auth.admin.ApproveSuccessDialogController
+  The dialog is a transparent modal stage sized to the owner window, so it
+  covers the whole screen and its card stays centred at any window size.
+-->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.ApproveSuccessDialogController"
+           styleClass="approve-success-overlay"
+           stylesheets="../../../css/dialog/approve-success.css">
+
+    <children>
+
+        <!-- CARD -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="420.0"
+                   prefWidth="420.0"
+                   styleClass="approve-success-card-container"
+                   StackPane.alignment="CENTER">
+
+            <children>
+
+                <VBox alignment="TOP_CENTER"
+                      maxHeight="-Infinity"
+                      maxWidth="420.0"
+                      prefWidth="420.0"
+                      styleClass="approve-success-card">
+
+                    <!-- SUCCESS ICON -->
+                    <StackPane styleClass="approve-success-halo">
+                        <children>
+                            <StackPane styleClass="approve-success-icon">
+                                <children>
+                                    <Label text="✓"
+                                           styleClass="approve-success-check"/>
+                                </children>
+                            </StackPane>
+                        </children>
+                    </StackPane>
+
+                    <!-- TITLE -->
+                    <Label text="Reservation Approved"
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           styleClass="approve-success-title">
+                        <VBox.margin>
+                            <Insets top="20.0"/>
+                        </VBox.margin>
+                    </Label>
+
+                    <!-- MESSAGE -->
+                    <Label text="Reservation approved successfully."
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           styleClass="approve-success-message">
+                        <VBox.margin>
+                            <Insets top="8.0"/>
+                        </VBox.margin>
+                    </Label>
+
+                    <!-- RESERVATION CODE -->
+                    <StackPane maxHeight="-Infinity"
+                               styleClass="approve-success-code-pill">
+                        <VBox.margin>
+                            <Insets top="16.0"/>
+                        </VBox.margin>
+                        <children>
+                            <Label fx:id="codeLabel"
+                                   text="RES-00000000"
+                                   styleClass="approve-success-code"/>
+                        </children>
+                    </StackPane>
+
+                    <!-- ADMIN REMARKS HEADER -->
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="6.0"
+                          styleClass="approve-success-remarks-header">
+                        <VBox.margin>
+                            <Insets top="22.0"/>
+                        </VBox.margin>
+                        <children>
+                            <Label text="Admin Remarks"
+                                   styleClass="approve-success-remarks-title"/>
+                            <Label text="(optional)"
+                                   styleClass="approve-success-remarks-optional"/>
+                        </children>
+                    </HBox>
+
+                    <!-- ADMIN REMARKS INPUT -->
+                    <TextArea fx:id="remarksField"
+                              prefRowCount="3"
+                              maxHeight="-Infinity"
+                              promptText="Add a note about this approval..."
+                              wrapText="true"
+                              styleClass="approve-success-input">
+                        <VBox.margin>
+                            <Insets top="8.0"/>
+                        </VBox.margin>
+                    </TextArea>
+
+                    <!-- CHARACTER COUNTER -->
+                    <Label fx:id="counterLabel"
+                           text="0 / 210"
+                           maxWidth="Infinity"
+                           styleClass="approve-success-counter">
+                        <VBox.margin>
+                            <Insets top="4.0"/>
+                        </VBox.margin>
+                    </Label>
+
+                    <!-- ACTION -->
+                    <Button text="OK"
+                            mnemonicParsing="false"
+                            defaultButton="true"
+                            maxWidth="Infinity"
+                            styleClass="approve-success-ok-button"
+                            onAction="#handleOk">
+                        <VBox.margin>
+                            <Insets top="16.0"/>
+                        </VBox.margin>
+                    </Button>
+
+                </VBox>
+
+                <!-- CLOSE -->
+                <Button focusTraversable="false"
+                        minWidth="30.0"
+                        minHeight="30.0"
+                        prefWidth="30.0"
+                        prefHeight="30.0"
+                        maxWidth="30.0"
+                        maxHeight="30.0"
+                        styleClass="approve-success-close-button"
+                        onAction="#handleOk"
+                        StackPane.alignment="TOP_RIGHT">
+                    <graphic>
+                        <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                                 fill="TRANSPARENT"
+                                 strokeLineCap="ROUND"
+                                 strokeWidth="1.8"
+                                 styleClass="approve-success-close-icon"/>
+                    </graphic>
+                    <StackPane.margin>
+                        <Insets top="14.0" right="14.0"/>
+                    </StackPane.margin>
+                </Button>
+
+            </children>
+        </StackPane>
+
+    </children>
+</StackPane>

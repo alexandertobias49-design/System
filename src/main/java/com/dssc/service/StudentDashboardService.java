@@ -10,6 +10,7 @@ public interface StudentDashboardService {
     int getAvailableEquipmentCount();
     int getPendingReservationsCount(int userId);
     int getApprovedReservationsCount(int userId);
+    int getRejectedReservationsCount(int userId);
 
     // --- Additional dashboard counters ---
     int getUsedClassroomsCount();

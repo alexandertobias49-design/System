@@ -10,6 +10,7 @@ public interface StudentDashboardDAO {
     int getAvailableEquipmentCount() throws SQLException;
     int getPendingReservationsCount(int userId) throws SQLException;
     int getApprovedReservationsCount(int userId) throws SQLException;
+    int getRejectedReservationsCount(int userId) throws SQLException;
 
     // --- Additional dashboard counters ---
     int getUsedClassroomsCount() throws SQLException;

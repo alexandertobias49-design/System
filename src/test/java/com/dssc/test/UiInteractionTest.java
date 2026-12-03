@@ -480,21 +480,16 @@ public class UiInteractionTest extends Application {
         table.getSelectionModel().clearSelection();
         table.getSelectionModel().select(classroomRow);
 
-        TextArea remarks = (TextArea) root.lookup("#remarksArea");
-        remarks.setText("Approved after checking the room calendar.");
         check("selected classroom request loads its detail panel",
                 "Classroom only".equals(
                         ((Label) root.lookup("#detailTypeBadge")).getText()));
 
-        answerNextDialog();
+        answerApproveCard();
         click(root, "Approve");
 
         check("Approve button persisted the Approved status",
                 "Approved".equals(queryString(
                         "SELECT status FROM reservation WHERE reservation_id = ?", classroomId)));
-        check("Approve button persisted the admin remarks",
-                "Approved after checking the room calendar.".equals(queryString(
-                        "SELECT admin_remarks FROM reservation WHERE reservation_id = ?", classroomId)));
         check("Approve button recorded the reviewing administrator",
                 queryInt("SELECT reviewed_by FROM reservation WHERE reservation_id = ?",
                         classroomId) == admin.getUserId());
@@ -507,7 +502,6 @@ public class UiInteractionTest extends Application {
         table.getSelectionModel().clearSelection();
         table.getSelectionModel().select(equipmentRow);
 
-        remarks.setText("Rejected: equipment reserved for a laboratory class.");
         check("selected equipment request loads its detail panel",
                 "Equipment only".equals(
                         ((Label) root.lookup("#detailTypeBadge")).getText()));
@@ -518,9 +512,6 @@ public class UiInteractionTest extends Application {
         check("Reject button persisted the Rejected status",
                 "Rejected".equals(queryString(
                         "SELECT status FROM reservation WHERE reservation_id = ?", equipmentId)));
-        check("Reject button persisted the admin remarks",
-                "Rejected: equipment reserved for a laboratory class.".equals(queryString(
-                        "SELECT admin_remarks FROM reservation WHERE reservation_id = ?", equipmentId)));
         check("Reject button recorded the reviewing administrator",
                 queryInt("SELECT reviewed_by FROM reservation WHERE reservation_id = ?",
                         equipmentId) == admin.getUserId());
@@ -699,6 +690,49 @@ public class UiInteractionTest extends Application {
                 confirm.fire();
             }
         });
+    }
+
+    /**
+     * Approval ends on a custom result card (not an Alert). Press its OK button
+     * from inside the modal's nested event loop so the click handler returns.
+     */
+    private void answerApproveCard() {
+        Platform.runLater(new Runnable() {
+            private final AtomicInteger attempts = new AtomicInteger();
+
+            @Override
+            public void run() {
+                Node remarksField = findOpenNode("#remarksField");
+                if (remarksField == null) {
+                    if (attempts.incrementAndGet() < 500) {
+                        Platform.runLater(this);
+                    } else {
+                        System.err.println("Approval result card did not appear.");
+                    }
+                    return;
+                }
+                Button ok = findButton(remarksField.getScene().getRoot(), "OK");
+                if (ok == null) {
+                    System.err.println("Approval result card has no OK button.");
+                    return;
+                }
+                ok.fire();
+            }
+        });
+    }
+
+    /** Looks up a node inside any showing window (the modal cards are stages). */
+    private Node findOpenNode(String selector) {
+        for (javafx.stage.Window window : javafx.stage.Window.getWindows()) {
+            if (!window.isShowing() || window.getScene() == null) {
+                continue;
+            }
+            Node node = window.getScene().lookup(selector);
+            if (node != null) {
+                return node;
+            }
+        }
+        return null;
     }
 
     private Button findWindowButton(String text) {

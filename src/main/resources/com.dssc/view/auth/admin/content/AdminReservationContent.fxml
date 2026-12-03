@@ -17,7 +17,6 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -141,10 +140,6 @@
                                             <Label fx:id="detailPurposeLabel" text="" wrapText="true"/>
                                         </children>
                                     </VBox>
-
-                                    <Label styleClass="muted-text" text="Admin remarks"/>
-                                    <TextArea fx:id="remarksArea" prefRowCount="2"
-                                              promptText="Optional notes for this reservation." wrapText="true"/>
 
                                     <HBox fx:id="availabilityBox" styleClass="availability-ok">
                                         <children>

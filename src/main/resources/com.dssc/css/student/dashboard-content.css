@@ -154,6 +154,11 @@
     -fx-background-color: #22C55E;
 }
 
+/* Rejected reservations: darker red than Reserved Equipment. */
+.stat-icon-dark-red {
+    -fx-background-color: #B91C1C;
+}
+
 .stat-value {
     -fx-text-fill: #0F2A47;
     -fx-font-size: 26px;

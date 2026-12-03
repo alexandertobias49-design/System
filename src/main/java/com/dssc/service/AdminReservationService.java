@@ -25,6 +25,9 @@ public interface AdminReservationService {
 
     OperationResult reject(int reservationId, int adminId, String remarks);
 
+    /** Saves admin remarks on an already reviewed reservation. */
+    OperationResult updateRemarks(int reservationId, int adminId, String remarks);
+
     /** Admin-side cancellation; releases classroom/equipment resources. */
     OperationResult cancel(int reservationId, int adminId, String remarks);
 }

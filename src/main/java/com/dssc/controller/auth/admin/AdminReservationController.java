@@ -33,7 +33,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -81,7 +80,6 @@ public class AdminReservationController implements AdminRefreshable {
     @FXML private VBox equipmentItemsBox;
     @FXML private Label detailScheduleLabel;
     @FXML private Label detailPurposeLabel;
-    @FXML private TextArea remarksArea;
     @FXML private HBox availabilityBox;
     @FXML private Label availabilityLabel;
     @FXML private Label messageLabel;
@@ -237,7 +235,6 @@ public class AdminReservationController implements AdminRefreshable {
     private void showDetails(Reservation reservation) {
         selected = reservation;
         messageLabel.setText("");
-        remarksArea.setText(reservation.getAdminRemarks() == null ? "" : reservation.getAdminRemarks());
 
         detailCodeLabel.setText(reservation.getReservationCode());
         detailStatusBadge.setText(reservation.getStatus());
@@ -330,7 +327,6 @@ public class AdminReservationController implements AdminRefreshable {
         detailRequesterLabel.setText("-");
         detailScheduleLabel.setText("-");
         detailPurposeLabel.setText("");
-        remarksArea.clear();
         classroomSection.setVisible(false);
         equipmentSection.setVisible(false);
         availabilityLabel.setText("");
@@ -352,14 +348,20 @@ public class AdminReservationController implements AdminRefreshable {
             return;
         }
 
-        String remarks = remarksArea.getText();
-        if (remarks != null && remarks.isBlank()) {
-            remarks = null;
-        }
+        int reservationId = selected.getReservationId();
+        String reservationCode = selected.getReservationCode();
 
+        // Remarks are entered in the result card, so the approval itself
+        // carries none; the card saves them afterwards.
         OperationResult result = reservationService.approve(
-                selected.getReservationId(), admin.getUserId(), remarks);
-        finishAction(result);
+                reservationId, admin.getUserId(), null);
+
+        if (result.isSuccess()) {
+            refreshData();
+            showApproveSuccess(reservationId, reservationCode, null, admin.getUserId());
+        } else {
+            messageLabel.setText(result.getMessage());
+        }
     }
 
     @FXML
@@ -403,18 +405,36 @@ public class AdminReservationController implements AdminRefreshable {
             return;
         }
 
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
-                "Are you sure you want to cancel this reservation?",
-                ButtonType.CANCEL, ButtonType.OK);
-        confirm.setTitle("Cancel Reservation");
-        confirm.setHeaderText(null);
-        if (confirm.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+        // Modern confirmation dialog replaces the old system Alert.
+        Optional<String> remarks = showCancelDialog();
+        if (remarks.isEmpty()) {
             return;
         }
 
         OperationResult result = reservationService.cancel(
-                selected.getReservationId(), admin.getUserId(), remarksArea.getText());
+                selected.getReservationId(), admin.getUserId(), remarks.get());
         finishAction(result);
+    }
+
+    /** Modern "Cancel Reservation?" card; empty means the admin backed out. */
+    private Optional<String> showCancelDialog() {
+
+        try {
+            AdminCancelReservationDialogController dialog =
+                    ModalOverlay.<AdminCancelReservationDialogController>show(
+                            "/com/dssc/view/auth/dialog/admin-cancel-reservation.fxml",
+                            messageLabel,
+                            null
+                    );
+
+            return dialog.isConfirmed()
+                    ? Optional.of(dialog.getRemarks())
+                    : Optional.empty();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Optional.empty();
+        }
     }
 
     // MODERN REJECT CONFIRMATION DIALOG
@@ -509,6 +529,42 @@ public class AdminReservationController implements AdminRefreshable {
         alert.setTitle("Reservation Management");
         alert.setHeaderText(null);
         alert.showAndWait();
+    }
+
+    /**
+     * Modern "Reservation Approved" card. The administrator can adjust the
+     * optional admin remarks there; a change is saved once the card is closed.
+     */
+    private void showApproveSuccess(int reservationId,
+                                    String reservationCode,
+                                    String remarks,
+                                    int adminId) {
+
+        try {
+            ApproveSuccessDialogController dialog =
+                    ModalOverlay.<ApproveSuccessDialogController>show(
+                            "/com/dssc/view/auth/dialog/approve-success.fxml",
+                            messageLabel,
+                            controller -> controller.setResult(reservationCode, remarks)
+                    );
+
+            String updated = dialog.getRemarks();
+            String original = remarks == null ? "" : remarks.trim();
+
+            if (!updated.equals(original)) {
+                OperationResult saved = reservationService.updateRemarks(
+                        reservationId, adminId, updated);
+
+                if (!saved.isSuccess()) {
+                    messageLabel.setText(saved.getMessage());
+                    return;
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            messageLabel.setText(reservationCode + " has been approved.");
+        }
     }
 
     /** Modern "Rejected Successfully" card; falls back to the status label. */

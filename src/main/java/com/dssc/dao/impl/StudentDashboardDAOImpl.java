@@ -56,6 +56,11 @@ public class StudentDashboardDAOImpl implements StudentDashboardDAO {
         return countForUser(userId, "Approved");
     }
 
+    @Override
+    public int getRejectedReservationsCount(int userId) throws SQLException {
+        return countForUser(userId, "Rejected");
+    }
+
     private int countForUser(int userId, String status) throws SQLException {
         String sql = "SELECT COUNT(*) FROM reservation WHERE user_id = ? AND status = ?";
         try (Connection connection = DatabaseConnection.getConnection();

@@ -6,6 +6,7 @@ import com.dssc.model.ReservationItem;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -30,8 +31,12 @@ public class ViewReservationDetailsController {
     @FXML private Label lblReservationId;
     @FXML private Label lblClassroom;
     @FXML private Label lblEquipment;
+    @FXML private HBox dateRow;
+    @FXML private HBox timeRow;
+    @FXML private HBox borrowDateRow;
     @FXML private Label lblDate;
     @FXML private Label lblTime;
+    @FXML private Label lblBorrowDate;
     @FXML private Label lblReturnSchedule;
     @FXML private Label lblStatus;
     @FXML private Label lblPurpose;
@@ -102,11 +107,20 @@ public class ViewReservationDetailsController {
 
         String classroom = reservation.getClassroomName();
 
+        boolean equipmentOnly =
+                classroom == null || classroom.isBlank();
+
         lblClassroom.setText(
-                classroom == null || classroom.isBlank()
+                equipmentOnly
                         ? "Equipment-only reservation"
                         : classroom.trim()
         );
+
+        // Equipment-only reservations have no classroom time slot, so the
+        // separate Date and Time rows are replaced by a single Borrow Date row.
+        showRow(borrowDateRow, equipmentOnly);
+        showRow(dateRow, !equipmentOnly);
+        showRow(timeRow, !equipmentOnly);
 
         lblEquipment.setText(
                 formatEquipment(equipmentItems)
@@ -120,6 +134,13 @@ public class ViewReservationDetailsController {
                 formatSchedule(
                         reservation.getStartTime(),
                         reservation.getEndTime()
+                )
+        );
+
+        lblBorrowDate.setText(
+                formatBorrowDate(
+                        reservation.getReservationDate(),
+                        reservation.getStartTime()
                 )
         );
 
@@ -176,6 +197,33 @@ public class ViewReservationDetailsController {
         return startTime.format(timeFormatter)
                 + " - "
                 + endTime.format(timeFormatter);
+    }
+
+    private String formatBorrowDate(
+            LocalDate date,
+            LocalTime time
+    ) {
+        if (date == null) {
+            return "-";
+        }
+
+        String formattedDate = date.format(dateFormatter);
+
+        return time == null
+                ? formattedDate
+                : formattedDate + " · " + time.format(timeFormatter);
+    }
+
+    private void showRow(
+            HBox row,
+            boolean show
+    ) {
+        if (row == null) {
+            return;
+        }
+
+        row.setVisible(show);
+        row.setManaged(show);
     }
 
     private String formatReturnSchedule(
@@ -247,6 +295,10 @@ public class ViewReservationDetailsController {
 
         if (lblTime != null) {
             lblTime.setText("-");
+        }
+
+        if (lblBorrowDate != null) {
+            lblBorrowDate.setText("-");
         }
 
         if (lblReturnSchedule != null) {

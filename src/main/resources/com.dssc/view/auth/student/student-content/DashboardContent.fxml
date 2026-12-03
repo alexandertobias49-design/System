@@ -173,6 +173,26 @@
                                     </children>
                                 </HBox>
 
+                                <HBox alignment="CENTER_LEFT"
+                                      minHeight="96.0"
+                                      prefHeight="96.0"
+                                      spacing="16.0"
+                                      styleClass="stat-card"
+                                      HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Region styleClass="stat-icon, stat-icon-dark-red" />
+                                        <VBox alignment="CENTER_LEFT">
+                                            <children>
+                                                <Label fx:id="rejectedReservationsLabel"
+                                                       styleClass="stat-value"
+                                                       text="0" />
+                                                <Label styleClass="stat-label"
+                                                       text="Rejected Reservations" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
                             </children>
                         </HBox>
 

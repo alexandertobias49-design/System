@@ -37,6 +37,12 @@ public class StudentDashboardServiceImpl implements StudentDashboardService {
         catch (SQLException e) { e.printStackTrace(); return 0; }
     }
 
+    @Override
+    public int getRejectedReservationsCount(int userId) {
+        try { return dashboardDAO.getRejectedReservationsCount(userId); }
+        catch (SQLException e) { e.printStackTrace(); return 0; }
+    }
+
     // --- Additional dashboard counters ---
     @Override
     public int getUsedClassroomsCount() {

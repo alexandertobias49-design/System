@@ -29,6 +29,7 @@ public class DashboardContentController {
     @FXML private Label availableEquipmentLabel;
     @FXML private Label pendingReservationsLabel;
     @FXML private Label approvedReservationsLabel;
+    @FXML private Label rejectedReservationsLabel;
 
     @FXML private Label usedClassroomsLabel;
     @FXML private Label usedEquipmentLabel;
@@ -131,12 +132,17 @@ public class DashboardContentController {
                         String.valueOf(
                                 dashboardService.getApprovedReservationsCount(userId)));
 
+                rejectedReservationsLabel.setText(
+                        String.valueOf(
+                                dashboardService.getRejectedReservationsCount(userId)));
+
                 loadRecentReservations(userId);
 
             } else {
 
                 pendingReservationsLabel.setText("0");
                 approvedReservationsLabel.setText("0");
+                rejectedReservationsLabel.setText("0");
 
                 showEmptyReservationsMessage();
             }
@@ -151,6 +157,7 @@ public class DashboardContentController {
             usedEquipmentLabel.setText("—");
             pendingReservationsLabel.setText("—");
             approvedReservationsLabel.setText("—");
+            rejectedReservationsLabel.setText("—");
 
             showEmptyReservationsMessage();
 
@@ -334,7 +341,12 @@ public class DashboardContentController {
     @FXML
     private void handleViewMyReservations() {
 
-        System.out.println(
-                "View My Reservations action selected.");
+        if (dashboardController == null) {
+            System.err.println(
+                    "Student Dashboard controller is not connected.");
+            return;
+        }
+
+        dashboardController.showMyReservations();
     }
 }

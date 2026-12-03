@@ -140,8 +140,9 @@
                             </children>
                         </HBox>
 
-                        <!-- RESERVATION DATE -->
-                        <HBox alignment="CENTER_LEFT"
+                        <!-- RESERVATION DATE (classroom-only reservations) -->
+                        <HBox fx:id="dateRow"
+                              alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
                             <children>
@@ -155,8 +156,9 @@
                             </children>
                         </HBox>
 
-                        <!-- RESERVATION TIME -->
-                        <HBox alignment="CENTER_LEFT"
+                        <!-- RESERVATION TIME (classroom-only reservations) -->
+                        <HBox fx:id="timeRow"
+                              alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
                             <children>
@@ -166,6 +168,24 @@
                                 <Region HBox.hgrow="ALWAYS"/>
 
                                 <Label fx:id="lblTime"
+                                       styleClass="dlg-value"/>
+                            </children>
+                        </HBox>
+
+                        <!-- BORROW DATE (equipment-only reservations) -->
+                        <HBox fx:id="borrowDateRow"
+                              alignment="CENTER_LEFT"
+                              managed="false"
+                              styleClass="dlg-info-row"
+                              visible="false">
+
+                            <children>
+                                <Label text="Borrow Date"
+                                       styleClass="dlg-key"/>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Label fx:id="lblBorrowDate"
                                        styleClass="dlg-value"/>
                             </children>
                         </HBox>
