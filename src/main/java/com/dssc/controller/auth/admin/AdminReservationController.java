@@ -432,7 +432,10 @@ public class AdminReservationController implements AdminRefreshable {
                     : Optional.empty();
 
         } catch (Exception e) {
+            // Never fail silently: the admin must know why nothing happened.
             e.printStackTrace();
+            messageLabel.setText(
+                    "Unable to open the cancel dialog: " + e.getMessage());
             return Optional.empty();
         }
     }

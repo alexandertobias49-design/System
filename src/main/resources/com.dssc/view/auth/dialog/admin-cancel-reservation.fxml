@@ -22,7 +22,7 @@
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.dssc.controller.auth.admin.AdminCancelReservationDialogController"
            styleClass="admin-cancel-overlay"
-           stylesheets="../../../css/dialog/admin-cancel-reservation.css">
+           stylesheets="@../../../css/dialog/admin-cancel-reservation.css">
 
     <children>
 
