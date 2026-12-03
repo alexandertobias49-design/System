@@ -7,43 +7,40 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <HBox styleClass="root-pane" stylesheets="@../../css/login.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dssc.controller.auth.LoginController">
 
     <!-- ================= LEFT PANEL ================= -->
-    <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="640.0" prefHeight="650.0" prefWidth="648.0" styleClass="left-panel" HBox.hgrow="ALWAYS">
-        <padding>
-            <Insets bottom="40.0" left="60.0" right="60.0" top="55.0" />
-        </padding>
+    <StackPane minWidth="640.0" prefHeight="650.0" prefWidth="648.0" styleClass="left-panel" HBox.hgrow="ALWAYS">
 
-        <Label styleClass="brand-title" text="DSSC" />
+        <!-- Darkens the photo so the text stays readable -->
+        <Region styleClass="left-panel-overlay" />
 
-        <Label styleClass="brand-subtitle" text="Classroom &amp; Equipment Reservation">
-            <VBox.margin>
-                <Insets top="2.0" />
-            </VBox.margin>
-        </Label>
+        <VBox alignment="TOP_LEFT" maxWidth="1.7976931348623157E308" styleClass="left-panel-content">
+            <padding>
+                <Insets bottom="60.0" left="60.0" right="60.0" top="55.0" />
+            </padding>
 
-        <ImageView fitWidth="520.0" pickOnBounds="true" preserveRatio="true">
-            <VBox.margin>
-                <Insets top="42.0" />
-            </VBox.margin>
-            <Image url="@../../images/Logo.jpg" />
-        </ImageView>
+            <Label styleClass="brand-title" text="DSSC" />
 
-        <VBox spacing="4.0">
-            <VBox.margin>
-                <Insets top="38.0" />
-            </VBox.margin>
-            <Label styleClass="tagline-white" text="Reserve rooms and borrow equipment" />
-            <Label styleClass="tagline-blue" text="anytime, in a few clicks." />
+            <Label styleClass="brand-subtitle" text="Classroom &amp; Equipment Reservation">
+                <VBox.margin>
+                    <Insets top="2.0" />
+                </VBox.margin>
+            </Label>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <VBox spacing="4.0">
+                <Label styleClass="tagline-white" text="Reserve rooms and borrow equipment" />
+                <Label styleClass="tagline-blue" text="anytime, in a few clicks." />
+            </VBox>
         </VBox>
-    </VBox>
+    </StackPane>
 
     <!-- ================= RIGHT PANEL ================= -->
     <StackPane minWidth="500.0" prefHeight="650.0" prefWidth="542.0" styleClass="right-panel" HBox.hgrow="ALWAYS">

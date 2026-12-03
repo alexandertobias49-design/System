@@ -5,8 +5,27 @@
 }
 
 /* ===== Left panel ===== */
+
+/* Classroom photo fills the panel and is cropped like a cover image. */
 .left-panel {
     -fx-background-color: #112a46;
+    -fx-background-image: url("../images/Logo.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Gradient shading keeps the white text readable over the photo. */
+.left-panel-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(10, 25, 43, 0.82) 0%,
+        rgba(10, 25, 43, 0.30) 35%,
+        rgba(10, 25, 43, 0.30) 62%,
+        rgba(10, 25, 43, 0.88) 100%);
+}
+
+.left-panel-content {
+    -fx-background-color: transparent;
 }
 
 .brand-title {
