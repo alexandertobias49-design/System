@@ -45,8 +45,7 @@
 }
 
 /* =========================================
-   IMAGE / GALLERY PLACEHOLDERS
-   Images intentionally skipped for now
+   IMAGE SECTION
    ========================================= */
 
 .gallery-section {
@@ -58,6 +57,14 @@
     -fx-background-radius: 12px;
     -fx-border-color: #dce4ee;
     -fx-border-radius: 12px;
+    -fx-border-style: dashed;
+    -fx-alignment: center;
+}
+
+.no-image-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #8a96a8;
+    -fx-font-weight: bold;
 }
 
 /* =========================================

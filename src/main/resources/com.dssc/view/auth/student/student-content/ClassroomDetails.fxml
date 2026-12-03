@@ -4,8 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <ScrollPane fitToWidth="true"
@@ -29,7 +29,7 @@
                   styleClass="details-card">
 
 
-                <!-- LEFT: IMAGE AREA (SKIPPED FOR NOW) -->
+                <!-- LEFT: CLASSROOM IMAGE AREA -->
                 <VBox spacing="12.0"
                       prefWidth="420.0"
                       minWidth="320.0"
@@ -38,11 +38,23 @@
                     <Label text="Classroom Image"
                            styleClass="section-heading"/>
 
-                    <!-- Blank image placeholder -->
-                    <Region fx:id="classroomImagePlaceholder"
-                            minHeight="260.0"
-                            prefHeight="300.0"
-                            styleClass="image-placeholder"/>
+                    <!-- Main Classroom Image -->
+                    <VBox alignment="CENTER"
+                          minHeight="260.0"
+                          prefHeight="300.0"
+                          styleClass="image-placeholder">
+
+                        <ImageView fx:id="classroomImageView"
+                                   fitWidth="380.0"
+                                   fitHeight="280.0"
+                                   preserveRatio="true"
+                                   smooth="true"/>
+
+                        <Label fx:id="classroomNoImageLabel"
+                               text="No Image"
+                               styleClass="no-image-label"/>
+
+                    </VBox>
 
                 </VBox>
 

@@ -1,10 +1,19 @@
 package com.dssc.controller.auth.student;
 
 import com.dssc.model.Classroom;
+import com.dssc.service.ImageService;
+import com.dssc.service.impl.ImageServiceImpl;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 
 public class ClassroomDetailsController {
+
+    @FXML
+    private ImageView classroomImageView;
+
+    @FXML
+    private Label classroomNoImageLabel;
 
     @FXML
     private Label classroomNameLabel;
@@ -32,6 +41,8 @@ public class ClassroomDetailsController {
     private StudentDashboardController dashboardController;
 
     private Classroom currentClassroom;
+
+    private final ImageService imageService = new ImageServiceImpl();
 
     public void setDashboardController(
             StudentDashboardController dashboardController) {
@@ -100,6 +111,37 @@ public class ClassroomDetailsController {
         );
 
         updateStatusStyle(status);
+
+        setClassroomImage(classroom.getImagePath());
+    }
+
+
+    // =========================================
+    // CLASSROOM IMAGE (from the database)
+    // =========================================
+
+    private void setClassroomImage(String imagePath) {
+
+        var image = imageService.loadImage(imagePath);
+
+        if (image != null) {
+
+            classroomImageView.setImage(image);
+            classroomImageView.setVisible(true);
+            classroomImageView.setManaged(true);
+
+            classroomNoImageLabel.setVisible(false);
+            classroomNoImageLabel.setManaged(false);
+
+        } else {
+
+            classroomImageView.setImage(null);
+            classroomImageView.setVisible(false);
+            classroomImageView.setManaged(false);
+
+            classroomNoImageLabel.setVisible(true);
+            classroomNoImageLabel.setManaged(true);
+        }
     }
 
 
