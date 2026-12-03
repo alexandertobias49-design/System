@@ -60,13 +60,6 @@
     -fx-border-radius: 12px;
 }
 
-.thumbnail-placeholder {
-    -fx-background-color: #f1f4f8;
-    -fx-background-radius: 10px;
-    -fx-border-color: #dce4ee;
-    -fx-border-radius: 10px;
-}
-
 /* =========================================
    CLASSROOM INFORMATION
    ========================================= */
