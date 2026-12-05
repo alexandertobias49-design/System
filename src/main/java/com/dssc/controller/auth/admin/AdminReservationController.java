@@ -422,7 +422,7 @@ public class AdminReservationController extends AdminRefreshable {
         try {
             AdminCancelReservationDialogController dialog =
                     ModalOverlay.<AdminCancelReservationDialogController>show(
-                            "/com/dssc/view/auth/dialog/admin-cancel-reservation.fxml",
+                            "/com.dssc/view/auth/dialog/admin-cancel-reservation.fxml",
                             messageLabel,
                             null
                     );
@@ -546,7 +546,7 @@ public class AdminReservationController extends AdminRefreshable {
         try {
             ApproveSuccessDialogController dialog =
                     ModalOverlay.<ApproveSuccessDialogController>show(
-                            "/com/dssc/view/auth/dialog/approve-success.fxml",
+                            "/com.dssc/view/auth/dialog/approve-success.fxml",
                             messageLabel,
                             controller -> controller.setResult(reservationCode, remarks)
                     );

@@ -153,14 +153,14 @@ public class LoginController {
             if (user.isAdministrator()) {
 
                 loadDashboard(
-                        "/com/dssc/view/auth/admin/AdminDashboard.fxml",
+                        "/com.dssc/view/auth/admin/AdminDashboard.fxml",
                         event
                 );
 
             } else if (user.canReserveResources()) {
 
                 loadDashboard(
-                        "/com/dssc/view/auth/student/"
+                        "/com.dssc/view/auth/student/"
                                 + "StudentDashboard.fxml",
                         event
                 );

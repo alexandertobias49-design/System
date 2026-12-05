@@ -409,7 +409,7 @@ public class AdminEquipmentController extends AdminRefreshable {
 
         try {
             DeleteConfirmDialogController dialog = ModalOverlay.show(
-                    "/com/dssc/view/auth/dialog/delete-confirm.fxml",
+                    "/com.dssc/view/auth/dialog/delete-confirm.fxml",
                     messageLabel,
                     controller -> controller.setTarget(recordType, recordName)
             );
