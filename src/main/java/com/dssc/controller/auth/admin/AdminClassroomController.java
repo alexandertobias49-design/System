@@ -23,9 +23,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -460,11 +458,36 @@ public class AdminClassroomController extends AdminRefreshable {
         }
     }
 
+    /** Modern success card; falls back to the status label. */
     private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION, message, ButtonType.OK);
-        alert.setTitle("Classroom Management");
-        alert.setHeaderText(null);
-        alert.showAndWait();
+
+        try {
+            ModalOverlay.<ClassroomSuccessDialogController>show(
+                    "/com.dssc/view/auth/dialog/classroom-success.fxml",
+                    messageLabel,
+                    controller -> controller.setResult(successTitle(message), message)
+            );
+        } catch (Exception e) {
+            e.printStackTrace();
+            messageLabel.setText(message);
+        }
+    }
+
+    /** "Classroom updated successfully." -> "Classroom Updated". */
+    private String successTitle(String message) {
+
+        String text = message == null ? "" : message.toLowerCase();
+
+        if (text.contains("deleted")) {
+            return "Classroom Deleted";
+        }
+        if (text.contains("updated")) {
+            return "Classroom Updated";
+        }
+        if (text.contains("added")) {
+            return "Classroom Added";
+        }
+        return "Classroom Saved";
     }
 
 }
