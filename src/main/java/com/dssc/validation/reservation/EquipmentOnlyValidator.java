@@ -1,11 +1,17 @@
-
 package com.dssc.validation.reservation;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-public class EquipmentOnlyValidator {
+/**
+ * Date and time rules for an equipment borrowing schedule.
+ *
+ * The "not in the past" and "must be in the future" guards come from
+ * {@link ScheduleValidator}; only the borrow/return wording and the
+ * borrow-before-return comparison live here.
+ */
+public class EquipmentOnlyValidator extends ScheduleValidator {
 
     public String validate(
             LocalDate borrowDate,
@@ -13,9 +19,6 @@ public class EquipmentOnlyValidator {
             LocalDate returnDate,
             LocalTime returnTime
     ) {
-
-        LocalDate today = LocalDate.now();
-        LocalDateTime now = LocalDateTime.now();
 
         if (borrowDate == null) {
             return "Please select an equipment borrow date.";
@@ -33,8 +36,11 @@ public class EquipmentOnlyValidator {
             return "Please select an equipment return time.";
         }
 
-        if (borrowDate.isBefore(today)) {
-            return "Equipment borrow date cannot be in the past.";
+        String pastDateError =
+                requireNotPast(borrowDate, "Equipment borrow date");
+
+        if (pastDateError != null) {
+            return pastDateError;
         }
 
         LocalDateTime borrowDateTime =
@@ -43,8 +49,12 @@ public class EquipmentOnlyValidator {
         LocalDateTime returnDateTime =
                 LocalDateTime.of(returnDate, returnTime);
 
-        if (!borrowDateTime.isAfter(now)) {
-            return "Equipment borrow time has already passed. Please select a future time.";
+        // Shared guard: borrowing must start strictly in the future.
+        String passedError =
+                requireFuture(borrowDateTime, "Equipment borrow time");
+
+        if (passedError != null) {
+            return passedError;
         }
 
         if (!borrowDateTime.isBefore(returnDateTime)) {

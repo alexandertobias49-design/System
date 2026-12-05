@@ -69,6 +69,18 @@ Key wiring:
 * `ReservationServiceImpl.createBookings` stores every booking in one
   transaction and rolls back on any failure.
 
+### Object-oriented design
+
+Five pillars, each used by running code rather than by a demo class:
+
+| Pillar | Where it is used |
+| --- | --- |
+| Abstraction | `AccountType` (abstract account contract), `UserBase` (abstract account data), `ReservationMode` (shared reservation steps), `AdminRefreshable` (abstract admin page), `ScheduleValidator` (shared date/time guards), service and DAO interfaces |
+| Inheritance | `AccountType` -> `UserBase` -> `User` -> `StudentUser` / `FacultyUser` / `AdminUser`; `ReservationMode` -> `ClassroomOnlyMode` / `EquipmentOnlyMode`; `ScheduleValidator` -> `ClassroomOnlyValidator` / `EquipmentOnlyValidator`; `AdminRefreshable` -> the five admin content controllers |
+| Interfaces | `UserDAO` and the other seven DAO interfaces, the thirteen service interfaces, `ImageFilePicker` |
+| Polymorphism | `UserFactory` turns a stored `role_id` into the matching subclass, so `getUserType()`, `isAdministrator()` and `canReserveResources()` dispatch by account type; `LoginController` routes on those calls instead of a role-id switch; `ReservationModeFactory` returns the mode that validates and builds the booking |
+| Encapsulation | private fields in `UserBase` with `activate()`, `deactivate()` and `isActive()`; `AccountStatus` owns the Active/Inactive labels; SQL stays inside `dao.impl` |
+
 ---
 
 ## 3. Database

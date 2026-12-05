@@ -35,7 +35,7 @@ import java.util.List;
  * Flow: AdminDashboardContent.fxml -> this controller ->
  *       AdminReservationService -> ReservationDAO/AdminDAO -> MySQL.
  */
-public class AdminDashboardContentController implements AdminRefreshable {
+public class AdminDashboardContentController extends AdminRefreshable {
 
     @FXML private Label totalUsersLabel;
     @FXML private Label totalClassroomsLabel;

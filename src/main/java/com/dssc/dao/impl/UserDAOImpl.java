@@ -3,6 +3,7 @@ package com.dssc.dao.impl;
 import com.dssc.dao.UserDAO;
 import com.dssc.database.DatabaseConnection;
 import com.dssc.model.User;
+import com.dssc.model.UserFactory;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -115,9 +116,13 @@ public class UserDAOImpl implements UserDAO {
         }
     }
 
+    /**
+     * Every row becomes the subclass that matches its role id, so the rest of
+     * the application receives a StudentUser, FacultyUser or AdminUser.
+     */
     private User mapResultSet(ResultSet resultSet) throws SQLException {
         Timestamp createdAt = resultSet.getTimestamp("created_at");
-        return new User(
+        return UserFactory.fromRecord(
                 resultSet.getInt("user_id"),
                 resultSet.getString("full_name"),
                 resultSet.getString("school_id"),

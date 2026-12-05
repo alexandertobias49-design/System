@@ -33,7 +33,7 @@ import java.util.Locale;
  *
  * Flow: FXML -> controller -> AdminUserService -> UserDAO -> user table.
  */
-public class AdminUsersController implements AdminRefreshable {
+public class AdminUsersController extends AdminRefreshable {
 
     @FXML private TextField searchField;
     @FXML private ComboBox<String> roleFilter;
@@ -86,8 +86,9 @@ public class AdminUsersController implements AdminRefreshable {
                 new SimpleStringProperty(data.getValue().getSchoolId()));
         emailColumn.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().getEmail()));
+        // Polymorphic call: each account class reports its own type.
         roleColumn.setCellValueFactory(data ->
-                new SimpleStringProperty(DisplayFormat.roleName(data.getValue().getRoleId())));
+                new SimpleStringProperty(data.getValue().getUserType()));
 
         statusColumn.setCellValueFactory(data ->
                 new SimpleStringProperty(data.getValue().getStatus()));
@@ -121,7 +122,7 @@ public class AdminUsersController implements AdminRefreshable {
                     setGraphic(null);
                     return;
                 }
-                boolean active = "Active".equalsIgnoreCase(user.getStatus());
+                boolean active = user.isActive();
                 toggle.setText(active ? "Deactivate" : "Activate");
                 toggle.getStyleClass().setAll(active ? "mini-button-danger" : "mini-button");
                 setGraphic(toggle);
@@ -147,7 +148,7 @@ public class AdminUsersController implements AdminRefreshable {
                         || contains(user.getSchoolId(), query)
                         || contains(user.getEmail(), query))
                 .filter(user -> role == null || "All Roles".equals(role)
-                        || role.equalsIgnoreCase(DisplayFormat.roleName(user.getRoleId())))
+                        || role.equalsIgnoreCase(user.getUserType()))
                 .filter(user -> status == null || "All Status".equals(status)
                         || status.equalsIgnoreCase(user.getStatus()))
                 .toList();
@@ -172,7 +173,7 @@ public class AdminUsersController implements AdminRefreshable {
             return;
         }
 
-        boolean active = "Active".equalsIgnoreCase(user.getStatus());
+        boolean active = user.isActive();
         String targetStatus = active ? "Inactive" : "Active";
 
         // Modern confirmation card replaces the old system prompt.

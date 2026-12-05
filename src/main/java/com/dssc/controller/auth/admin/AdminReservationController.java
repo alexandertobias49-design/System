@@ -54,7 +54,7 @@ import java.util.Optional;
  *
  * Flow: FXML -> controller -> AdminReservationService -> DAO -> MySQL.
  */
-public class AdminReservationController implements AdminRefreshable {
+public class AdminReservationController extends AdminRefreshable {
 
     @FXML private ComboBox<String> statusFilter;
     @FXML private DatePicker dateFilter;

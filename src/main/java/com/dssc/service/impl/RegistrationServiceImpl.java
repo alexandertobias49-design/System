@@ -3,6 +3,7 @@ package com.dssc.service.impl;
 
 import com.dssc.dao.UserDAO;
 import com.dssc.model.User;
+import com.dssc.model.UserFactory;
 import com.dssc.service.RegistrationService;
 import com.dssc.util.PasswordUtil;
 import com.dssc.validation.RegistrationValidator;
@@ -59,7 +60,8 @@ public class RegistrationServiceImpl implements RegistrationService {
             }
 
             // Only the salted hash is stored; the plain password never reaches MySQL.
-            User user = new User(
+            // The factory turns the selected role into the matching account class.
+            User user = UserFactory.newAccount(
                     fullName.trim(),
                     schoolId.trim(),
                     email.trim(),

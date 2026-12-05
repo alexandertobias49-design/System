@@ -41,7 +41,7 @@ public class LoginServiceImpl implements LoginService {
                 return null;
             }
 
-            if (!"Active".equalsIgnoreCase(user.getStatus())) {
+            if (!user.isActive()) {
                 return null;
             }
 

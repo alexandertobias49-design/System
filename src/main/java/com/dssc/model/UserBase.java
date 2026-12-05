@@ -6,17 +6,22 @@ import java.time.LocalDateTime;
  * Shared abstract parent of every application user type.
  *
  * Holds the user data contract (identity, credentials, role and status) in one
- * place, so a concrete account type only decides what it calls itself through
- * {@link #getUserType()}.
+ * place and extends the {@link AccountType} contract, so a concrete account
+ * type only decides what it calls itself and what it is allowed to do.
+ *
+ * Encapsulation: every field is private. The status can only be moved through
+ * the {@link #activate()} and {@link #deactivate()} operations, and callers ask
+ * {@link #isActive()} instead of comparing raw status text.
  *
  * Inheritance:
- *   UserBase (this class)
- *     -> User
- *          -> StudentUser
- *          -> FacultyUser
- *          -> AdminUser
+ *   AccountType (abstract class)
+ *     -> UserBase (this class, abstract)
+ *          -> User
+ *               -> StudentUser
+ *               -> FacultyUser
+ *               -> AdminUser
  */
-public abstract class UserBase {
+public abstract class UserBase extends AccountType {
 
     private int userId;
     private String fullName;
@@ -35,7 +40,7 @@ public abstract class UserBase {
         this.email = email;
         this.password = password;
         this.roleId = roleId;
-        this.status = "Active";
+        this.status = AccountStatus.ACTIVE.getLabel();
     }
 
     /** Constructor for an existing user record. */
@@ -53,7 +58,27 @@ public abstract class UserBase {
     }
 
     /** The account type this instance represents. */
+    @Override
     public abstract String getUserType();
+
+    // ------------------------------------------------------------------
+    // Account status (encapsulated state)
+    // ------------------------------------------------------------------
+
+    /** True when the account may sign in. */
+    public boolean isActive() {
+        return AccountStatus.ACTIVE.getLabel().equalsIgnoreCase(status);
+    }
+
+    /** Marks the account as able to sign in. */
+    public void activate() {
+        this.status = AccountStatus.ACTIVE.getLabel();
+    }
+
+    /** Marks the account as blocked from signing in. */
+    public void deactivate() {
+        this.status = AccountStatus.INACTIVE.getLabel();
+    }
 
     // Getters
     public int getUserId() {
@@ -109,6 +134,10 @@ public abstract class UserBase {
         this.roleId = roleId;
     }
 
+    /**
+     * Kept for records loaded from the database. Application code changes the
+     * state through {@link #activate()} and {@link #deactivate()}.
+     */
     public void setStatus(String status) {
         this.status = status;
     }

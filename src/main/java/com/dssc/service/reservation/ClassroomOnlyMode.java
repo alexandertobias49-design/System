@@ -15,7 +15,7 @@ import java.util.List;
  *   Borrow / Return .. not applicable
  *   Purpose .......... required
  */
-public class ClassroomOnlyMode extends AbstractReservationMode {
+public class ClassroomOnlyMode extends ReservationMode {
 
     private final ClassroomOnlyValidator scheduleValidator =
             new ClassroomOnlyValidator();

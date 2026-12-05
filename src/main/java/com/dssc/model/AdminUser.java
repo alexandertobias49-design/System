@@ -26,4 +26,15 @@ public class AdminUser extends User {
     public String getUserType() {
         return "Admin";
     }
+
+    /** The administrator manages records and does not reserve them. */
+    @Override
+    public boolean isAdministrator() {
+        return true;
+    }
+
+    @Override
+    public boolean canReserveResources() {
+        return false;
+    }
 }

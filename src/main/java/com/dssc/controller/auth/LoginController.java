@@ -1,4 +1,3 @@
-
 package com.dssc.controller.auth;
 
 import com.dssc.Main;
@@ -147,33 +146,31 @@ public class LoginController {
             // Store logged-in user
             SessionManager.setCurrentUser(user);
 
-            // Role-based navigation.
-            // Student (1) and Faculty (2) share the reservation dashboard;
-            // Admin (3) opens the management dashboard.
-            switch (user.getRoleId()) {
+            // Role-based navigation through the account type itself.
+            // Student and Faculty share the reservation dashboard, an Admin
+            // opens the management dashboard. No role id is inspected here, so
+            // a new account type only has to override the AccountType contract.
+            if (user.isAdministrator()) {
 
-                case 1:
-                case 2:
-                    loadDashboard(
-                            "/com.dssc/view/auth/student/"
-                                    + "StudentDashboard.fxml",
-                            event
-                    );
-                    break;
+                loadDashboard(
+                        "/com/dssc/view/auth/admin/AdminDashboard.fxml",
+                        event
+                );
 
-                case 3:
-                    loadDashboard(
-                            "/com.dssc/view/auth/admin/AdminDashboard.fxml",
-                            event
-                    );
-                    break;
+            } else if (user.canReserveResources()) {
 
-                default:
-                    lblMessage.setText(
-                            "Your account role is not supported."
-                    );
-                    SessionManager.clearSession();
-                    break;
+                loadDashboard(
+                        "/com/dssc/view/auth/student/"
+                                + "StudentDashboard.fxml",
+                        event
+                );
+
+            } else {
+
+                lblMessage.setText(
+                        "Your account role is not supported."
+                );
+                SessionManager.clearSession();
             }
 
         } catch (IOException e) {

@@ -50,7 +50,7 @@ import java.util.List;
  *
  * Flow: FXML -> this controller -> AdminCatalogService -> ClassroomDAO -> MySQL.
  */
-public class AdminClassroomController implements AdminRefreshable {
+public class AdminClassroomController extends AdminRefreshable {
 
     @FXML private TableView<Classroom> classroomTable;
     @FXML private TableColumn<Classroom, Classroom> imageColumn;

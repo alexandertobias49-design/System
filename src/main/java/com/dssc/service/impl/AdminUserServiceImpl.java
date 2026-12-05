@@ -1,6 +1,7 @@
 package com.dssc.service.impl;
 
 import com.dssc.dao.UserDAO;
+import com.dssc.model.AccountStatus;
 import com.dssc.model.OperationResult;
 import com.dssc.model.User;
 import com.dssc.service.AdminUserService;
@@ -31,11 +32,16 @@ public class AdminUserServiceImpl implements AdminUserService {
 
     @Override
     public OperationResult setAccountStatus(int userId, String status) {
-        if (!"Active".equals(status) && !"Inactive".equals(status)) {
+
+        // The enum owns the accepted status values, not this service.
+        AccountStatus accountStatus = AccountStatus.fromLabel(status);
+
+        if (accountStatus == null) {
             return OperationResult.failure("Unsupported account status.");
         }
+
         try {
-            return userDAO.updateStatus(userId, status)
+            return userDAO.updateStatus(userId, accountStatus.getLabel())
                     ? OperationResult.success("Account status updated.")
                     : OperationResult.failure("Failed to update the account status.");
         } catch (Exception exception) {

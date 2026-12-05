@@ -26,4 +26,10 @@ public class StudentUser extends User {
     public String getUserType() {
         return "Student";
     }
+
+    /** Students book classrooms and borrow equipment. */
+    @Override
+    public boolean canReserveResources() {
+        return true;
+    }
 }
