@@ -1,5 +1,6 @@
 package com.dssc.controller.auth.admin;
 
+import com.dssc.controller.auth.student.CancelSuccessDialogController;
 import com.dssc.dao.AdminDAO;
 import com.dssc.dao.ClassroomDAO;
 import com.dssc.dao.ReservationDAO;
@@ -25,8 +26,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -521,17 +520,26 @@ public class AdminReservationController extends AdminRefreshable {
     private void finishAction(OperationResult result) {
         if (result.isSuccess()) {
             refreshData();
-            showInfo(result.getMessage());
+            showCancellationSuccess();
         } else {
             messageLabel.setText(result.getMessage());
         }
     }
 
-    private void showInfo(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION, message, ButtonType.OK);
-        alert.setTitle("Reservation Management");
-        alert.setHeaderText(null);
-        alert.showAndWait();
+    /** Modern "Reservation Cancelled" card; falls back to the status label. */
+    private void showCancellationSuccess() {
+
+        try {
+            ModalOverlay.<CancelSuccessDialogController>show(
+                    "/com.dssc/view/auth/dialog/cancel-success.fxml",
+                    messageLabel,
+                    controller -> controller.setMessage(
+                            "Reservation cancelled successfully.")
+            );
+        } catch (Exception e) {
+            e.printStackTrace();
+            messageLabel.setText("Reservation cancelled successfully.");
+        }
     }
 
     /**

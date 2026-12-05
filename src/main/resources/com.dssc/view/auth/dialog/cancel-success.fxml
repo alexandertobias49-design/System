@@ -2,7 +2,8 @@
 
 <!--
   Cancellation success dialog (visual style reference: modern success modal).
-  Shown after "Yes, Cancel It" succeeds on the My Reservations screen.
+  Shown after a cancellation succeeds, both on the My Reservations screen and
+  on the admin Reservation Management screen.
   fx:controller -> com.dssc.controller.auth.student.CancelSuccessDialogController
   The dialog is a transparent modal stage sized to the owner window: the
   overlay dims the app, the card stays centred and capped in width, so it looks
@@ -13,6 +14,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
 <StackPane xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
@@ -57,7 +59,8 @@
                        styleClass="cancel-success-title"/>
 
                 <!-- MESSAGE -->
-                <Label text="Your reservation has been cancelled successfully."
+                <Label fx:id="messageLabel"
+                       text="Your reservation has been cancelled successfully."
                        wrapText="true"
                        maxWidth="Infinity"
                        styleClass="cancel-success-message">
@@ -77,6 +80,30 @@
                 </Button>
 
             </VBox>
+
+            <!-- CLOSE -->
+            <Button focusTraversable="false"
+                    minWidth="30.0"
+                    minHeight="30.0"
+                    prefWidth="30.0"
+                    prefHeight="30.0"
+                    maxWidth="30.0"
+                    maxHeight="30.0"
+                    styleClass="cancel-success-close-button"
+                    onAction="#handleOk"
+                    StackPane.alignment="TOP_RIGHT">
+                <graphic>
+                    <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                             fill="TRANSPARENT"
+                             strokeLineCap="ROUND"
+                             strokeWidth="1.8"
+                             styleClass="cancel-success-close-icon"/>
+                </graphic>
+                <StackPane.margin>
+                    <Insets top="14.0" right="14.0"/>
+                </StackPane.margin>
+            </Button>
+
         </StackPane>
 
     </children>

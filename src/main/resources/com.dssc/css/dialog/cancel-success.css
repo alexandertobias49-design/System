@@ -16,6 +16,8 @@
     -modal-accent-pressed: #0B54B8;
     -modal-check: #22C55E;
     -modal-check-halo: #E7F8EE;
+    -modal-close: #94A3B8;
+    -modal-border: #DCE5F1;
     -modal-shadow: rgba(11, 27, 48, 0.28);
     -modal-focus: rgba(22, 119, 255, 0.35);
 }
@@ -131,4 +133,35 @@
 .cancel-success-ok-button:focused {
     -fx-background-color: -modal-accent;
     -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.cancel-success-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.cancel-success-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.cancel-success-close-button:pressed {
+    -fx-background-color: -modal-border;
+}
+
+.cancel-success-close-icon {
+    -fx-stroke: -modal-close;
+    -fx-fill: transparent;
+}
+
+.cancel-success-close-button:hover .cancel-success-close-icon {
+    -fx-stroke: -modal-title;
 }

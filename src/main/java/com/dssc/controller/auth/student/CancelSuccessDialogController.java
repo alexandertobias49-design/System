@@ -4,6 +4,7 @@ import com.dssc.util.ModalOverlay;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 
 /**
  * Controller for the modern "Reservation Cancelled" success dialog.
@@ -15,6 +16,15 @@ import javafx.fxml.FXML;
  * is shown in. No data is read or written here.
  */
 public class CancelSuccessDialogController {
+
+    @FXML private Label messageLabel;
+
+    /** Lets a caller word the result line; the FXML default is kept otherwise. */
+    public void setMessage(String message) {
+        if (message != null && !message.isBlank()) {
+            messageLabel.setText(message);
+        }
+    }
 
     @FXML
     private void handleOk(ActionEvent event) {
