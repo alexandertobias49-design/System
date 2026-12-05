@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Delete confirmation (visual style reference: modern destructive modal).
-  Opened by the Delete action on Classroom Management and Equipment
-  Management; replaces the old system Alert with a themed card over a dimmed,
-  blurred screen.
-  fx:controller -> com.dssc.controller.auth.admin.DeleteConfirmDialogController
-  The dialog is a transparent modal stage sized to the owner window, so it
-  covers the whole screen and its card stays centred at any window size.
--->
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -17,34 +8,43 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.DeleteConfirmDialogController; CSS style "delete-confirm-overlay". -->
 <StackPane xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.dssc.controller.auth.admin.DeleteConfirmDialogController"
            styleClass="delete-confirm-overlay"
            stylesheets="@../../../css/dialog/delete-confirm.css">
 
+    <!-- children: lists the child nodes of this container. -->
     <children>
 
-        <!-- CARD -->
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "delete-confirm-card-container". -->
         <StackPane maxHeight="-Infinity"
                    maxWidth="470.0"
                    styleClass="delete-confirm-card-container"
                    StackPane.alignment="CENTER">
 
+            <!-- children: lists the child nodes of this container. -->
             <children>
 
+                <!-- VBox: layout that stacks its children one under another; CSS style "delete-confirm-card". -->
                 <VBox alignment="TOP_CENTER"
                       maxHeight="-Infinity"
                       maxWidth="470.0"
                       styleClass="delete-confirm-card">
 
+                    <!-- children: lists the child nodes of this container. -->
                     <children>
 
-                        <!-- DANGER ICON -->
+                        <!-- StackPane: layout that layers its children on top of each other; CSS style "delete-confirm-halo". -->
                         <StackPane styleClass="delete-confirm-halo">
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "delete-confirm-icon". -->
                                 <StackPane styleClass="delete-confirm-icon">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- SVGPath: vector icon drawn from path commands; CSS style "delete-confirm-glyph". -->
                                         <SVGPath content="M9,4 H15 M4.5,6.5 H19.5 M6.8,6.5 L7.6,19.5 H16.4 L17.2,6.5 M10,10 V16.5 M14,10 V16.5"
                                                  fill="TRANSPARENT"
                                                  strokeLineCap="ROUND"
@@ -56,32 +56,38 @@
                             </children>
                         </StackPane>
 
-                        <!-- TITLE -->
+                        <!-- Label: shows read only text; text "Delete Record?"; controller field "titleLabel". -->
                         <Label fx:id="titleLabel"
                                text="Delete Record?"
                                wrapText="true"
                                maxWidth="Infinity"
                                styleClass="delete-confirm-title">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="20.0"/>
                             </VBox.margin>
                         </Label>
 
-                        <!-- MESSAGE -->
+                        <!-- Label: shows read only text; text "This cannot be undone."; controller field "messageLabel". -->
                         <Label fx:id="messageLabel"
                                text="This cannot be undone."
                                wrapText="true"
                                maxWidth="330.0"
                                styleClass="delete-confirm-message">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="8.0"/>
                             </VBox.margin>
                         </Label>
 
-                        <!-- ACTIONS -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "delete-confirm-actions". -->
                         <HBox spacing="13.0" styleClass="delete-confirm-actions">
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
 
+                                <!-- Button: clickable button that runs a handler; text "Cancel"; runs handleCancel() when used. -->
                                 <Button text="Cancel"
                                         mnemonicParsing="false"
                                         minWidth="0.0"
@@ -91,6 +97,7 @@
                                         onAction="#handleCancel"
                                         styleClass="delete-confirm-secondary-button"/>
 
+                                <!-- Button: clickable button that runs a handler; text "Delete"; runs handleConfirm() when used. -->
                                 <Button text="Delete"
                                         mnemonicParsing="false"
                                         defaultButton="true"
@@ -107,7 +114,7 @@
                     </children>
                 </VBox>
 
-                <!-- CLOSE -->
+                <!-- Button: clickable button that runs a handler; runs handleCancel() when used; CSS style "delete-confirm-close-button". -->
                 <Button focusTraversable="false"
                         minWidth="30.0"
                         minHeight="30.0"
@@ -118,14 +125,18 @@
                         styleClass="delete-confirm-close-button"
                         onAction="#handleCancel"
                         StackPane.alignment="TOP_RIGHT">
+                    <!-- graphic: sets the icon node shown on the control. -->
                     <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands; CSS style "delete-confirm-close-icon". -->
                         <SVGPath content="M0,0 L11,11 M11,0 L0,11"
                                  fill="TRANSPARENT"
                                  strokeLineCap="ROUND"
                                  strokeWidth="1.8"
                                  styleClass="delete-confirm-close-icon"/>
                     </graphic>
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
                     <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
                         <Insets top="14.0" right="14.0"/>
                     </StackPane.margin>
                 </Button>

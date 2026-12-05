@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.student.ViewReservationDetailsController; controller field "overlay". -->
 <StackPane fx:id="overlay"
            styleClass="dlg-overlay"
            stylesheets="@../../../../css/student/view-reservation-details.css"
@@ -16,42 +17,52 @@
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.dssc.controller.auth.student.ViewReservationDetailsController">
 
+    <!-- children: lists the child nodes of this container. -->
     <children>
 
+        <!-- StackPane: layout that layers its children on top of each other; controller field "dialogCard"; CSS style "dlg-card-container". -->
         <StackPane fx:id="dialogCard"
                    maxWidth="500.0"
                    prefWidth="500.0"
                    styleClass="dlg-card-container">
 
+            <!-- children: lists the child nodes of this container. -->
             <children>
 
+                <!-- VBox: layout that stacks its children one under another; controller field "whiteCard"; CSS style "dlg-card". -->
                 <VBox fx:id="whiteCard"
                       alignment="TOP_CENTER"
                       spacing="13.0"
                       styleClass="dlg-card">
 
+                    <!-- padding: space between the border and the content. -->
                     <padding>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
                         <Insets top="32.0"
                                 right="28.0"
                                 bottom="25.0"
                                 left="28.0"/>
                     </padding>
 
-                    <!-- INFORMATION ICON -->
+                    <!-- StackPane: layout that layers its children on top of each other; CSS style "dlg-icon-ring". -->
                     <StackPane maxHeight="76.0"
                                maxWidth="76.0"
                                minHeight="76.0"
                                minWidth="76.0"
                                styleClass="dlg-icon-ring">
 
+                        <!-- children: lists the child nodes of this container. -->
                         <children>
+                            <!-- StackPane: layout that layers its children on top of each other; CSS style "dlg-icon-circle". -->
                             <StackPane maxHeight="54.0"
                                        maxWidth="54.0"
                                        minHeight="54.0"
                                        minWidth="54.0"
                                        styleClass="dlg-icon-circle">
 
+                                <!-- children: lists the child nodes of this container. -->
                                 <children>
+                                    <!-- Label: shows read only text; text "i"; CSS style "dlg-icon-text". -->
                                     <Label text="i"
                                            styleClass="dlg-icon-text"/>
                                 </children>
@@ -59,80 +70,100 @@
                         </children>
                     </StackPane>
 
-                    <!-- TITLE -->
+                    <!-- Label: shows read only text; text "Reservation Details"; CSS style "dlg-title". -->
                     <Label text="Reservation Details"
                            styleClass="dlg-title">
 
+                        <!-- VBox.margin: extra space around this child inside its VBox. -->
                         <VBox.margin>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
                             <Insets top="3.0"/>
                         </VBox.margin>
                     </Label>
 
-                    <!-- SUBTITLE -->
+                    <!-- Label: shows read only text; text "Here are the details of your ..."; CSS style "dlg-subtitle". -->
                     <Label text="Here are the details of your reservation."
                            styleClass="dlg-subtitle">
 
+                        <!-- VBox.margin: extra space around this child inside its VBox. -->
                         <VBox.margin>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
                             <Insets top="2.0"/>
                         </VBox.margin>
                     </Label>
 
-                    <!-- DETAILS CARD -->
+                    <!-- VBox: layout that stacks its children one under another; controller field "detailsBox"; CSS style "dlg-details". -->
                     <VBox fx:id="detailsBox"
                           spacing="0.0"
                           styleClass="dlg-details">
 
+                        <!-- VBox.margin: extra space around this child inside its VBox. -->
                         <VBox.margin>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
                             <Insets top="7.0"/>
                         </VBox.margin>
 
+                        <!-- padding: space between the border and the content. -->
                         <padding>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
                             <Insets top="14.0"
                                     right="24.0"
                                     bottom="18.0"
                                     left="24.0"/>
                         </padding>
 
-                        <!-- RESERVATION ID -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "dlg-info-row". -->
                         <HBox alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Reservation ID"; CSS style "dlg-key". -->
                                 <Label text="Reservation ID"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblReservationId"; CSS style "dlg-value". -->
                                 <Label fx:id="lblReservationId"
                                        styleClass="dlg-value"/>
                             </children>
                         </HBox>
 
-                        <!-- CLASSROOM -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "dlg-info-row". -->
                         <HBox alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Classroom"; CSS style "dlg-key". -->
                                 <Label text="Classroom"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblClassroom"; CSS style "dlg-value". -->
                                 <Label fx:id="lblClassroom"
                                        styleClass="dlg-value"/>
                             </children>
                         </HBox>
 
-                        <!-- EQUIPMENT -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "dlg-info-row". -->
                         <HBox alignment="TOP_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Equipment"; CSS style "dlg-key". -->
                                 <Label text="Equipment"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblEquipment"; CSS style "dlg-value". -->
                                 <Label fx:id="lblEquipment"
                                        maxWidth="300.0"
                                        wrapText="true"
@@ -140,66 +171,82 @@
                             </children>
                         </HBox>
 
-                        <!-- RESERVATION DATE (classroom-only reservations) -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; controller field "dateRow"; CSS style "dlg-info-row". -->
                         <HBox fx:id="dateRow"
                               alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Date"; CSS style "dlg-key". -->
                                 <Label text="Date"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblDate"; CSS style "dlg-value". -->
                                 <Label fx:id="lblDate"
                                        styleClass="dlg-value"/>
                             </children>
                         </HBox>
 
-                        <!-- RESERVATION TIME (classroom-only reservations) -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; controller field "timeRow"; CSS style "dlg-info-row". -->
                         <HBox fx:id="timeRow"
                               alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Time"; CSS style "dlg-key". -->
                                 <Label text="Time"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblTime"; CSS style "dlg-value". -->
                                 <Label fx:id="lblTime"
                                        styleClass="dlg-value"/>
                             </children>
                         </HBox>
 
-                        <!-- BORROW DATE (equipment-only reservations) -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; controller field "borrowDateRow"; CSS style "dlg-info-row". -->
                         <HBox fx:id="borrowDateRow"
                               alignment="CENTER_LEFT"
                               managed="false"
                               styleClass="dlg-info-row"
                               visible="false">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Borrow Date"; CSS style "dlg-key". -->
                                 <Label text="Borrow Date"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblBorrowDate"; CSS style "dlg-value". -->
                                 <Label fx:id="lblBorrowDate"
                                        styleClass="dlg-value"/>
                             </children>
                         </HBox>
 
-                        <!-- EQUIPMENT RETURN SCHEDULE -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "dlg-info-row". -->
                         <HBox alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Return Schedule"; CSS style "dlg-key". -->
                                 <Label text="Return Schedule"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblReturnSchedule"; CSS style "dlg-value". -->
                                 <Label fx:id="lblReturnSchedule"
                                        maxWidth="230.0"
                                        wrapText="true"
@@ -207,16 +254,20 @@
                             </children>
                         </HBox>
 
-                        <!-- STATUS -->
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "dlg-info-row". -->
                         <HBox alignment="CENTER_LEFT"
                               styleClass="dlg-info-row">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- Label: shows read only text; text "Status"; CSS style "dlg-key". -->
                                 <Label text="Status"
                                        styleClass="dlg-key"/>
 
+                                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
                                 <Region HBox.hgrow="ALWAYS"/>
 
+                                <!-- Label: shows read only text; controller field "lblStatus"; CSS style "dlg-status-badge". -->
                                 <Label fx:id="lblStatus"
                                        alignment="CENTER"
                                        minWidth="112.0"
@@ -225,54 +276,64 @@
                             </children>
                         </HBox>
 
-                        <!-- DIVIDER -->
+                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "dlg-divider". -->
                         <Region minHeight="1.0"
                                 prefHeight="1.0"
                                 maxHeight="1.0"
                                 styleClass="dlg-divider">
 
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="12.0"
                                         bottom="14.0"/>
                             </VBox.margin>
                         </Region>
 
-                        <!-- PURPOSE -->
+                        <!-- Label: shows read only text; text "Purpose"; CSS style "dlg-key". -->
                         <Label text="Purpose"
                                styleClass="dlg-key"/>
 
+                        <!-- Label: shows read only text; controller field "lblPurpose"; CSS style "dlg-purpose-value". -->
                         <Label fx:id="lblPurpose"
                                maxWidth="520.0"
                                wrapText="true"
                                styleClass="dlg-purpose-value">
 
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="8.0"/>
                             </VBox.margin>
                         </Label>
 
-                        <!-- REMARKS -->
+                        <!-- Label: shows read only text; text "Remarks"; CSS style "dlg-key". -->
                         <Label text="Remarks"
                                styleClass="dlg-key">
 
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="14.0"/>
                             </VBox.margin>
                         </Label>
 
+                        <!-- Label: shows read only text; controller field "lblRemarks"; CSS style "dlg-remarks-value". -->
                         <Label fx:id="lblRemarks"
                                maxWidth="520.0"
                                wrapText="true"
                                styleClass="dlg-remarks-value">
 
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="6.0"/>
                             </VBox.margin>
                         </Label>
 
                     </VBox>
 
-                    <!-- CLOSE BUTTON -->
+                    <!-- Button: clickable button that runs a handler; text "Close"; controller field "btnClose". -->
                     <Button fx:id="btnClose"
                             text="Close"
                             maxWidth="Infinity"
@@ -281,14 +342,16 @@
                             styleClass="dlg-btn-close"
                             onAction="#handleClose">
 
+                        <!-- VBox.margin: extra space around this child inside its VBox. -->
                         <VBox.margin>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
                             <Insets top="11.0"/>
                         </VBox.margin>
                     </Button>
 
                 </VBox>
 
-                <!-- CLOSE ICON -->
+                <!-- Button: clickable button that runs a handler; controller field "btnCloseIcon"; runs handleClose() when used. -->
                 <Button fx:id="btnCloseIcon"
                         maxHeight="36.0"
                         maxWidth="36.0"
@@ -298,12 +361,16 @@
                         onAction="#handleClose"
                         StackPane.alignment="TOP_RIGHT">
 
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
                     <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
                         <Insets right="12.0"
                                 top="12.0"/>
                     </StackPane.margin>
 
+                    <!-- graphic: sets the icon node shown on the control. -->
                     <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands. -->
                         <SVGPath content="M0,0 L16,16 M16,0 L0,16"
                                  fill="TRANSPARENT"
                                  stroke="#7687A4"

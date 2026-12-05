@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Classroom saved/updated success dialog (visual style reference: modern
-  success modal). Shown after Save succeeds on Classroom Management; same card
-  as the Equipment / Account Status success dialogs.
-  The dialog is a transparent modal stage sized to the owner window, so it
-  fx:controller -> com.dssc.controller.auth.admin.ClassroomSuccessDialogController
-  The dialog is a transparent modal stage sized to the owner window, so it
-  covers the whole screen and its card stays centred at any window size.
--->
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -16,34 +7,43 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.ClassroomSuccessDialogController; CSS style "classroom-success-overlay". -->
 <StackPane xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.dssc.controller.auth.admin.ClassroomSuccessDialogController"
            styleClass="classroom-success-overlay"
            stylesheets="@../../../css/dialog/classroom-success.css">
 
+    <!-- children: lists the child nodes of this container. -->
     <children>
 
-        <!-- CARD -->
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "classroom-success-card-container". -->
         <StackPane maxHeight="-Infinity"
                    maxWidth="400.0"
                    styleClass="classroom-success-card-container"
                    StackPane.alignment="CENTER">
 
+            <!-- children: lists the child nodes of this container. -->
             <children>
 
+                <!-- VBox: layout that stacks its children one under another; CSS style "classroom-success-card". -->
                 <VBox alignment="TOP_CENTER"
                       maxHeight="-Infinity"
                       maxWidth="400.0"
                       styleClass="classroom-success-card">
 
+                    <!-- children: lists the child nodes of this container. -->
                     <children>
 
-                        <!-- SUCCESS ICON -->
+                        <!-- StackPane: layout that layers its children on top of each other; CSS style "classroom-success-halo". -->
                         <StackPane styleClass="classroom-success-halo">
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "classroom-success-icon". -->
                                 <StackPane styleClass="classroom-success-icon">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "✓"; CSS style "classroom-success-check". -->
                                         <Label text="✓"
                                                styleClass="classroom-success-check"/>
                                     </children>
@@ -51,29 +51,33 @@
                             </children>
                         </StackPane>
 
-                        <!-- TITLE -->
+                        <!-- Label: shows read only text; text "Classroom Updated"; controller field "titleLabel". -->
                         <Label fx:id="titleLabel"
                                text="Classroom Updated"
                                wrapText="true"
                                maxWidth="Infinity"
                                styleClass="classroom-success-title">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="18.0"/>
                             </VBox.margin>
                         </Label>
 
-                        <!-- MESSAGE -->
+                        <!-- Label: shows read only text; text "Classroom updated successfully."; controller field "messageLabel". -->
                         <Label fx:id="messageLabel"
                                text="Classroom updated successfully."
                                wrapText="true"
                                maxWidth="Infinity"
                                styleClass="classroom-success-message">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="8.0"/>
                             </VBox.margin>
                         </Label>
 
-                        <!-- ACTION -->
+                        <!-- Button: clickable button that runs a handler; text "OK"; runs handleOk() when used. -->
                         <Button text="OK"
                                 mnemonicParsing="false"
                                 defaultButton="true"
@@ -81,7 +85,9 @@
                                 prefWidth="150.0"
                                 styleClass="classroom-success-ok-button"
                                 onAction="#handleOk">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                             <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                 <Insets top="28.0"/>
                             </VBox.margin>
                         </Button>
@@ -89,7 +95,7 @@
                     </children>
                 </VBox>
 
-                <!-- CLOSE -->
+                <!-- Button: clickable button that runs a handler; runs handleOk() when used; CSS style "classroom-success-close-button". -->
                 <Button focusTraversable="false"
                         minWidth="30.0"
                         minHeight="30.0"
@@ -100,14 +106,18 @@
                         styleClass="classroom-success-close-button"
                         onAction="#handleOk"
                         StackPane.alignment="TOP_RIGHT">
+                    <!-- graphic: sets the icon node shown on the control. -->
                     <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands; CSS style "classroom-success-close-icon". -->
                         <SVGPath content="M0,0 L11,11 M11,0 L0,11"
                                  fill="TRANSPARENT"
                                  strokeLineCap="ROUND"
                                  strokeWidth="1.8"
                                  styleClass="classroom-success-close-icon"/>
                     </graphic>
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
                     <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
                         <Insets top="14.0" right="14.0"/>
                     </StackPane.margin>
                 </Button>

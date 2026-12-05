@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- ScrollPane: scrollable area that shows scrollbars when content is larger; controller class com.dssc.controller.auth.student.MakeReservationContentController; controller field "makeReservationScrollPane". -->
 <ScrollPane fx:id="makeReservationScrollPane"
             fitToWidth="true"
             hbarPolicy="NEVER"
@@ -21,102 +22,129 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.dssc.controller.auth.student.MakeReservationContentController">
 
+    <!-- content: sets the node shown inside the control. -->
     <content>
 
+        <!-- VBox: layout that stacks its children one under another; controller field "makeReservationRoot"; CSS style "page-root". -->
         <VBox fx:id="makeReservationRoot"
               spacing="16.0"
               styleClass="page-root">
 
+            <!-- children: lists the child nodes of this container. -->
             <children>
 
-                <!-- ========================================= -->
-                <!-- RESERVATION STEPPER -->
-                <!-- ========================================= -->
+                
 
+                <!-- HBox: layout that lines its children up in one horizontal row; controller field "stepper"; CSS style "stepper". -->
                 <HBox fx:id="stepper"
                       alignment="CENTER_LEFT"
                       styleClass="stepper">
 
+                    <!-- children: lists the child nodes of this container. -->
                     <children>
 
+                        <!-- HBox: layout that lines its children up in one horizontal row. -->
                         <HBox alignment="CENTER_LEFT"
                               maxWidth="150.0"
                               minWidth="150.0"
                               prefWidth="150.0"
                               spacing="10.0">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- StackPane: layout that layers its children on top of each other; controller field "step1Circle"; CSS style "step-circle, step-circle-active". -->
                                 <StackPane fx:id="step1Circle"
                                            styleClass="step-circle, step-circle-active">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "1"; CSS style "step-number". -->
                                         <Label text="1"
                                                styleClass="step-number"/>
                                     </children>
                                 </StackPane>
 
+                                <!-- Label: shows read only text; text "Classroom"; controller field "step1Label". -->
                                 <Label fx:id="step1Label"
                                        text="Classroom"
                                        styleClass="step-label"/>
                             </children>
                         </HBox>
 
+                        <!-- HBox: layout that lines its children up in one horizontal row. -->
                         <HBox alignment="CENTER_LEFT"
                               maxWidth="150.0"
                               minWidth="150.0"
                               prefWidth="150.0"
                               spacing="10.0">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- StackPane: layout that layers its children on top of each other; controller field "step2Circle"; CSS style "step-circle, step-circle-active". -->
                                 <StackPane fx:id="step2Circle"
                                            styleClass="step-circle, step-circle-active">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "2"; CSS style "step-number". -->
                                         <Label text="2"
                                                styleClass="step-number"/>
                                     </children>
                                 </StackPane>
 
+                                <!-- Label: shows read only text; text "Equipment"; controller field "step2Label". -->
                                 <Label fx:id="step2Label"
                                        text="Equipment"
                                        styleClass="step-label"/>
                             </children>
                         </HBox>
 
+                        <!-- HBox: layout that lines its children up in one horizontal row. -->
                         <HBox alignment="CENTER_LEFT"
                               maxWidth="150.0"
                               minWidth="150.0"
                               prefWidth="150.0"
                               spacing="10.0">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- StackPane: layout that layers its children on top of each other; controller field "step3Circle"; CSS style "step-circle, step-circle-active". -->
                                 <StackPane fx:id="step3Circle"
                                            styleClass="step-circle, step-circle-active">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "3"; CSS style "step-number". -->
                                         <Label text="3"
                                                styleClass="step-number"/>
                                     </children>
                                 </StackPane>
 
+                                <!-- Label: shows read only text; text "Date & Time"; controller field "step3Label". -->
                                 <Label fx:id="step3Label"
                                        text="Date &amp; Time"
                                        styleClass="step-label"/>
                             </children>
                         </HBox>
 
+                        <!-- HBox: layout that lines its children up in one horizontal row. -->
                         <HBox alignment="CENTER_LEFT"
                               maxWidth="150.0"
                               minWidth="150.0"
                               prefWidth="150.0"
                               spacing="10.0">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
+                                <!-- StackPane: layout that layers its children on top of each other; controller field "step4Circle"; CSS style "step-circle, step-circle-inactive". -->
                                 <StackPane fx:id="step4Circle"
                                            styleClass="step-circle, step-circle-inactive">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "4"; CSS style "step-number". -->
                                         <Label text="4"
                                                styleClass="step-number"/>
                                     </children>
                                 </StackPane>
 
+                                <!-- Label: shows read only text; text "Review"; controller field "step4Label". -->
                                 <Label fx:id="step4Label"
                                        text="Review"
                                        styleClass="step-label"/>
@@ -126,62 +154,74 @@
                     </children>
                 </HBox>
 
-                <!-- ========================================= -->
-                <!-- MAIN CONTENT + SUMMARY -->
-                <!-- ========================================= -->
+                
 
+                <!-- HBox: layout that lines its children up in one horizontal row. -->
                 <HBox spacing="20.0">
 
+                    <!-- children: lists the child nodes of this container. -->
                     <children>
 
-                        <!-- LEFT SIDE -->
+                        <!-- VBox: layout that stacks its children one under another. -->
                         <VBox spacing="16.0"
                               HBox.hgrow="ALWAYS">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
 
-                                <!-- ================================= -->
-                                <!-- 1. CLASSROOM -->
-                                <!-- ================================= -->
+                                
 
+                                <!-- VBox: layout that stacks its children one under another; controller field "classroomStepCard"; CSS style "res-card, card-classroom". -->
                                 <VBox fx:id="classroomStepCard"
                                       styleClass="res-card, card-classroom">
 
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
 
+                                        <!-- Label: shows read only text; text "1 Classroom"; CSS style "res-card-title". -->
                                         <Label text="1 Classroom"
                                                styleClass="res-card-title"/>
 
+                                        <!-- HBox: layout that lines its children up in one horizontal row. -->
                                         <HBox alignment="CENTER_LEFT"
                                               spacing="16.0">
 
+                                            <!-- children: lists the child nodes of this container. -->
                                             <children>
 
+                                                <!-- StackPane: layout that layers its children on top of each other; controller field "classroomImagePreview"; CSS style "mini-room". -->
                                                 <StackPane fx:id="classroomImagePreview"
                                                            styleClass="mini-room">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "NO IMAGE"; controller field "noClassroomImageLabel". -->
                                                         <Label fx:id="noClassroomImageLabel"
                                                                text="NO IMAGE"
                                                                styleClass="no-image-label"/>
                                                     </children>
                                                 </StackPane>
 
+                                                <!-- VBox: layout that stacks its children one under another. -->
                                                 <VBox alignment="CENTER_LEFT"
                                                       spacing="3.0"
                                                       HBox.hgrow="ALWAYS">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "No classroom selected"; controller field "selectedClassroomNameLabel". -->
                                                         <Label fx:id="selectedClassroomNameLabel"
                                                                text="No classroom selected"
                                                                styleClass="selected-room-name"/>
 
+                                                        <!-- Label: shows read only text; text "Equipment-only reservation"; controller field "selectedClassroomDetailsLabel". -->
                                                         <Label fx:id="selectedClassroomDetailsLabel"
                                                                text="Equipment-only reservation"
                                                                styleClass="selected-room-details"/>
                                                     </children>
                                                 </VBox>
 
+                                                <!-- Button: clickable button that runs a handler; text "Change"; controller field "changeClassroomButton". -->
                                                 <Button fx:id="changeClassroomButton"
                                                         text="Change"
                                                         mnemonicParsing="false"
@@ -190,6 +230,7 @@
                                                         prefWidth="81.0"
                                                         styleClass="btn-outline"/>
 
+                                                <!-- Button: clickable button that runs a handler; text "×"; controller field "removeClassroomButton". -->
                                                 <Button fx:id="removeClassroomButton"
                                                         text="×"
                                                         mnemonicParsing="false"
@@ -203,24 +244,24 @@
                                     </children>
                                 </VBox>
 
-                                <!-- ================================= -->
-                                <!-- 2. EQUIPMENT -->
-                                <!-- ================================= -->
+                                
 
+                                <!-- VBox: layout that stacks its children one under another; controller field "equipmentStepCard"; CSS style "res-card, card-equipment". -->
                                 <VBox fx:id="equipmentStepCard"
                                       styleClass="res-card, card-equipment">
 
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
 
+                                        <!-- Label: shows read only text; text "2 Equipment"; CSS style "res-card-title". -->
                                         <Label text="2 Equipment"
                                                styleClass="res-card-title"/>
 
-                                        <!-- Dynamic equipment rows -->
+                                        <!-- VBox: layout that stacks its children one under another; controller field "equipmentRowsContainer". -->
                                         <VBox fx:id="equipmentRowsContainer"
                                               spacing="0.0"/>
 
-
-                                        <!-- EQUIPMENT BORROW DATE AND TIME -->
+                                        <!-- VBox: layout that stacks its children one under another; controller field "equipmentBorrowScheduleBox". -->
                                         <VBox fx:id="equipmentBorrowScheduleBox"
                                               visible="false"
                                               managed="false"
@@ -232,10 +273,14 @@
              -fx-border-width: 1;
              -fx-padding: 12 14 12 14;">
 
+                                            <!-- children: lists the child nodes of this container. -->
                                             <children>
 
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
                                                 <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "↗". -->
                                                         <Label text="↗"
                                                                style="-fx-background-color: #1677FF;
                               -fx-background-radius: 6;
@@ -244,6 +289,7 @@
                               -fx-font-weight: bold;
                               -fx-padding: 3 7 3 7;"/>
 
+                                                        <!-- Label: shows read only text; text "Equipment Borrow Schedule". -->
                                                         <Label text="Equipment Borrow Schedule"
                                                                style="-fx-text-fill: #0F2A47;
                               -fx-font-size: 13;
@@ -251,15 +297,21 @@
                                                     </children>
                                                 </HBox>
 
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
                                                 <HBox alignment="CENTER_LEFT" spacing="12.0">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
 
+                                                        <!-- VBox: layout that stacks its children one under another. -->
                                                         <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                                            <!-- children: lists the child nodes of this container. -->
                                                             <children>
+                                                                <!-- Label: shows read only text; text "Borrow Date"; CSS style "field-label". -->
                                                                 <Label text="Borrow Date"
                                                                        styleClass="field-label"/>
 
+                                                                <!-- DatePicker: field with a calendar for picking a date; controller field "equipmentBorrowDatePicker"; CSS style "input-combo". -->
                                                                 <DatePicker fx:id="equipmentBorrowDatePicker"
                                                                             promptText="Select borrow date"
                                                                             prefHeight="39.0"
@@ -268,11 +320,15 @@
                                                             </children>
                                                         </VBox>
 
+                                                        <!-- VBox: layout that stacks its children one under another. -->
                                                         <VBox spacing="5.0" prefWidth="175.0">
+                                                            <!-- children: lists the child nodes of this container. -->
                                                             <children>
+                                                                <!-- Label: shows read only text; text "Borrow Time"; CSS style "field-label". -->
                                                                 <Label text="Borrow Time"
                                                                        styleClass="field-label"/>
 
+                                                                <!-- ComboBox: drop down list for choosing one item; controller field "equipmentBorrowTimeComboBox"; CSS style "input-combo". -->
                                                                 <ComboBox fx:id="equipmentBorrowTimeComboBox"
                                                                           promptText="Select borrow time"
                                                                           prefHeight="39.0"
@@ -284,6 +340,7 @@
                                                     </children>
                                                 </HBox>
 
+                                                <!-- Label: shows read only text; text "Equipment must be borrowed on...". -->
                                                 <Label text="Equipment must be borrowed on or before the reservation start date and time."
                                                        wrapText="true"
                                                        style="-fx-text-fill: #6B84A0;
@@ -292,7 +349,7 @@
                                             </children>
                                         </VBox>
 
-                                        <!-- RETURN DATE AND TIME -->
+                                        <!-- VBox: layout that stacks its children one under another; controller field "returnScheduleBox". -->
                                         <VBox fx:id="returnScheduleBox"
                                               visible="false"
                                               managed="false"
@@ -304,12 +361,16 @@
                                                      -fx-border-width: 1;
                                                      -fx-padding: 12 14 12 14;">
 
+                                            <!-- children: lists the child nodes of this container. -->
                                             <children>
 
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
                                                 <HBox alignment="CENTER_LEFT"
                                                       spacing="8.0">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "↩". -->
                                                         <Label text="↩"
                                                                style="-fx-background-color: #1677FF;
                                                                       -fx-background-radius: 6;
@@ -318,6 +379,7 @@
                                                                       -fx-font-weight: bold;
                                                                       -fx-padding: 3 7 3 7;"/>
 
+                                                        <!-- Label: shows read only text; text "Equipment Return Schedule". -->
                                                         <Label text="Equipment Return Schedule"
                                                                style="-fx-text-fill: #0F2A47;
                                                                       -fx-font-size: 13;
@@ -325,18 +387,24 @@
                                                     </children>
                                                 </HBox>
 
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
                                                 <HBox alignment="CENTER_LEFT"
                                                       spacing="12.0">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
 
+                                                        <!-- VBox: layout that stacks its children one under another. -->
                                                         <VBox spacing="5.0"
                                                               HBox.hgrow="ALWAYS">
 
+                                                            <!-- children: lists the child nodes of this container. -->
                                                             <children>
+                                                                <!-- Label: shows read only text; text "Return Date"; CSS style "field-label". -->
                                                                 <Label text="Return Date"
                                                                        styleClass="field-label"/>
 
+                                                                <!-- DatePicker: field with a calendar for picking a date; controller field "returnDatePicker"; CSS style "input-combo". -->
                                                                 <DatePicker fx:id="returnDatePicker"
                                                                             promptText="Select return date"
                                                                             prefHeight="39.0"
@@ -345,13 +413,17 @@
                                                             </children>
                                                         </VBox>
 
+                                                        <!-- VBox: layout that stacks its children one under another. -->
                                                         <VBox spacing="5.0"
                                                               prefWidth="175.0">
 
+                                                            <!-- children: lists the child nodes of this container. -->
                                                             <children>
+                                                                <!-- Label: shows read only text; text "Return Time"; CSS style "field-label". -->
                                                                 <Label text="Return Time"
                                                                        styleClass="field-label"/>
 
+                                                                <!-- ComboBox: drop down list for choosing one item; controller field "returnTimeComboBox"; CSS style "input-combo". -->
                                                                 <ComboBox fx:id="returnTimeComboBox"
                                                                           promptText="Select return time"
                                                                           prefHeight="39.0"
@@ -363,6 +435,7 @@
                                                     </children>
                                                 </HBox>
 
+                                                <!-- Label: shows read only text; text "Equipment must be returned on...". -->
                                                 <Label text="Equipment must be returned on or after the reservation end date and time."
                                                        wrapText="true"
                                                        style="-fx-text-fill: #6B84A0;
@@ -371,6 +444,7 @@
                                             </children>
                                         </VBox>
 
+                                        <!-- Button: clickable button that runs a handler; text "+ Add Equipment"; controller field "addEquipmentButton". -->
                                         <Button fx:id="addEquipmentButton"
                                                 text="+ Add Equipment"
                                                 mnemonicParsing="false"
@@ -380,30 +454,36 @@
                                     </children>
                                 </VBox>
 
-                                <!-- ================================= -->
-                                <!-- 3. DATE, TIME AND PURPOSE -->
-                                <!-- ================================= -->
+                                
 
+                                <!-- VBox: layout that stacks its children one under another; controller field "dateTimeStepCard"; CSS style "res-card, card-datetime". -->
                                 <VBox fx:id="dateTimeStepCard"
                                       styleClass="res-card, card-datetime">
 
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
 
+                                        <!-- Label: shows read only text; text "3 Date & Time"; CSS style "res-card-title". -->
                                         <Label text="3 Date &amp; Time"
                                                styleClass="res-card-title"/>
 
-                                        <!-- Reservation date and time -->
+                                        <!-- HBox: layout that lines its children up in one horizontal row. -->
                                         <HBox spacing="15.0">
 
+                                            <!-- children: lists the child nodes of this container. -->
                                             <children>
 
+                                                <!-- VBox: layout that stacks its children one under another. -->
                                                 <VBox spacing="5.0"
                                                       HBox.hgrow="ALWAYS">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "Reservation Date"; CSS style "field-label". -->
                                                         <Label text="Reservation Date"
                                                                styleClass="field-label"/>
 
+                                                        <!-- DatePicker: field with a calendar for picking a date; controller field "reservationDatePicker"; CSS style "input-combo". -->
                                                         <DatePicker fx:id="reservationDatePicker"
                                                                     promptText="Select date"
                                                                     prefHeight="39.0"
@@ -412,13 +492,17 @@
                                                     </children>
                                                 </VBox>
 
+                                                <!-- VBox: layout that stacks its children one under another. -->
                                                 <VBox spacing="5.0"
                                                       HBox.hgrow="ALWAYS">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "Start Time"; CSS style "field-label". -->
                                                         <Label text="Start Time"
                                                                styleClass="field-label"/>
 
+                                                        <!-- ComboBox: drop down list for choosing one item; controller field "startTimeComboBox"; CSS style "input-combo". -->
                                                         <ComboBox fx:id="startTimeComboBox"
                                                                   promptText="Select start time"
                                                                   prefHeight="39.0"
@@ -427,13 +511,17 @@
                                                     </children>
                                                 </VBox>
 
+                                                <!-- VBox: layout that stacks its children one under another. -->
                                                 <VBox spacing="5.0"
                                                       HBox.hgrow="ALWAYS">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
+                                                        <!-- Label: shows read only text; text "End Time"; CSS style "field-label". -->
                                                         <Label text="End Time"
                                                                styleClass="field-label"/>
 
+                                                        <!-- ComboBox: drop down list for choosing one item; controller field "endTimeComboBox"; CSS style "input-combo". -->
                                                         <ComboBox fx:id="endTimeComboBox"
                                                                   promptText="Select end time"
                                                                   prefHeight="39.0"
@@ -445,27 +533,36 @@
                                             </children>
                                         </HBox>
 
-                                        <!-- PURPOSE -->
+                                        <!-- VBox: layout that stacks its children one under another. -->
                                         <VBox spacing="6.0">
 
+                                            <!-- VBox.margin: extra space around this child inside its VBox. -->
                                             <VBox.margin>
+                                                <!-- Insets: space amounts for top, right, bottom and left. -->
                                                 <Insets top="10.0"/>
                                             </VBox.margin>
 
+                                            <!-- children: lists the child nodes of this container. -->
                                             <children>
 
+                                                <!-- Label: shows read only text; text "Purpose of Reservation"; CSS style "field-label". -->
                                                 <Label text="Purpose of Reservation"
                                                        styleClass="field-label"/>
 
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
                                                 <HBox alignment="CENTER"
                                                       spacing="12.0">
 
+                                                    <!-- children: lists the child nodes of this container. -->
                                                     <children>
 
+                                                        <!-- StackPane: layout that layers its children on top of each other. -->
                                                         <StackPane HBox.hgrow="ALWAYS">
 
+                                                            <!-- children: lists the child nodes of this container. -->
                                                             <children>
 
+                                                                <!-- TextField: input for a single line of text; controller field "purposeTextField"; CSS style "input-field". -->
                                                                 <TextField fx:id="purposeTextField"
                                                                            promptText="e.g. Group study, org meeting..."
                                                                            maxWidth="Infinity"
@@ -473,6 +570,7 @@
                                                                            styleClass="input-field"
                                                                            style="-fx-padding: 0 70 0 14;"/>
 
+                                                                <!-- Label: shows read only text; text "0 / 120"; controller field "purposeCountLabel". -->
                                                                 <Label fx:id="purposeCountLabel"
                                                                        text="0 / 120"
                                                                        mouseTransparent="true"
@@ -483,6 +581,7 @@
                                                             </children>
                                                         </StackPane>
 
+                                                        <!-- Button: clickable button that runs a handler; text "Check Availability"; controller field "checkAvailabilityButton". -->
                                                         <Button fx:id="checkAvailabilityButton"
                                                                 text="Check Availability"
                                                                 mnemonicParsing="false"
@@ -503,40 +602,51 @@
                             </children>
                         </VBox>
 
-                        <!-- ================================= -->
-                        <!-- RIGHT SIDE: RESERVATION SUMMARY -->
-                        <!-- ================================= -->
+                        
 
+                        <!-- VBox: layout that stacks its children one under another; controller field "summaryCard"; CSS style "res-card, summary-card". -->
                         <VBox fx:id="summaryCard"
                               minWidth="350.0"
                               prefWidth="350.0"
                               maxWidth="350.0"
                               styleClass="res-card, summary-card">
 
+                            <!-- children: lists the child nodes of this container. -->
                             <children>
 
+                                <!-- Label: shows read only text; text "Reservation Summary"; CSS style "summary-title". -->
                                 <Label text="Reservation Summary"
                                        styleClass="summary-title"/>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-field". -->
                                 <VBox styleClass="summary-field">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Classroom"; CSS style "summary-field-label". -->
                                         <Label text="Classroom"
                                                styleClass="summary-field-label"/>
 
+                                        <!-- Label: shows read only text; text "Not selected"; controller field "summaryClassroomLabel". -->
                                         <Label fx:id="summaryClassroomLabel"
                                                text="Not selected"
                                                styleClass="summary-field-value"/>
                                     </children>
                                 </VBox>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-field". -->
                                 <VBox styleClass="summary-field">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Equipment"; CSS style "summary-field-label". -->
                                         <Label text="Equipment"
                                                styleClass="summary-field-label"/>
 
+                                        <!-- VBox: layout that stacks its children one under another; controller field "summaryEquipmentContainer". -->
                                         <VBox fx:id="summaryEquipmentContainer"
                                               spacing="1.0">
+                                            <!-- children: lists the child nodes of this container. -->
                                             <children>
+                                                <!-- Label: shows read only text; text "No equipment selected"; CSS style "summary-field-value". -->
                                                 <Label text="No equipment selected"
                                                        styleClass="summary-field-value"/>
                                             </children>
@@ -544,33 +654,45 @@
                                     </children>
                                 </VBox>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-field". -->
                                 <VBox styleClass="summary-field">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Date"; CSS style "summary-field-label". -->
                                         <Label text="Date"
                                                styleClass="summary-field-label"/>
 
+                                        <!-- Label: shows read only text; text "Not selected"; controller field "summaryDateLabel". -->
                                         <Label fx:id="summaryDateLabel"
                                                text="Not selected"
                                                styleClass="summary-field-value"/>
                                     </children>
                                 </VBox>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-field". -->
                                 <VBox styleClass="summary-field">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Time"; CSS style "summary-field-label". -->
                                         <Label text="Time"
                                                styleClass="summary-field-label"/>
 
+                                        <!-- Label: shows read only text; text "Not selected"; controller field "summaryTimeLabel". -->
                                         <Label fx:id="summaryTimeLabel"
                                                text="Not selected"
                                                styleClass="summary-field-value"/>
                                     </children>
                                 </VBox>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-field". -->
                                 <VBox styleClass="summary-field">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Return Date"; CSS style "summary-field-label". -->
                                         <Label text="Return Date"
                                                styleClass="summary-field-label"/>
 
+                                        <!-- Label: shows read only text; text "Not applicable"; controller field "summaryReturnDateLabel". -->
                                         <Label fx:id="summaryReturnDateLabel"
                                                text="Not applicable"
                                                wrapText="true"
@@ -578,11 +700,15 @@
                                     </children>
                                 </VBox>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-field". -->
                                 <VBox styleClass="summary-field">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Purpose"; CSS style "summary-field-label". -->
                                         <Label text="Purpose"
                                                styleClass="summary-field-label"/>
 
+                                        <!-- Label: shows read only text; text "Not provided"; controller field "summaryPurposeLabel". -->
                                         <Label fx:id="summaryPurposeLabel"
                                                text="Not provided"
                                                wrapText="true"
@@ -590,24 +716,30 @@
                                     </children>
                                 </VBox>
 
+                                <!-- VBox: layout that stacks its children one under another; CSS style "summary-divider-box". -->
                                 <VBox styleClass="summary-divider-box">
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "summary-divider". -->
                                         <Region styleClass="summary-divider"/>
                                     </children>
                                 </VBox>
 
-                                <!-- AVAILABILITY MESSAGE -->
+                                <!-- VBox: layout that stacks its children one under another; controller field "availabilityBox"; CSS style "availability-box". -->
                                 <VBox fx:id="availabilityBox"
                                       alignment="CENTER_LEFT"
                                       spacing="4.0"
                                       styleClass="availability-box">
 
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Not checked"; controller field "availabilityTitleLabel". -->
                                         <Label fx:id="availabilityTitleLabel"
                                                text="Not checked"
                                                wrapText="true"
                                                styleClass="availability-title"/>
 
+                                        <!-- Label: shows read only text; text "Select your resources and sch..."; controller field "availabilityMessageLabel". -->
                                         <Label fx:id="availabilityMessageLabel"
                                                text="Select your resources and schedule, then check availability."
                                                wrapText="true"
@@ -615,25 +747,30 @@
                                     </children>
                                 </VBox>
 
-                                <!-- STATUS -->
+                                <!-- HBox: layout that lines its children up in one horizontal row. -->
                                 <HBox alignment="CENTER_LEFT"
                                       spacing="20.0">
 
+                                    <!-- VBox.margin: extra space around this child inside its VBox. -->
                                     <VBox.margin>
+                                        <!-- Insets: space amounts for top, right, bottom and left. -->
                                         <Insets top="26.0"/>
                                     </VBox.margin>
 
+                                    <!-- children: lists the child nodes of this container. -->
                                     <children>
+                                        <!-- Label: shows read only text; text "Status after submit:"; CSS style "status-note". -->
                                         <Label text="Status after submit:"
                                                styleClass="status-note"/>
 
+                                        <!-- Label: shows read only text; text "Pending"; controller field "submitStatusLabel". -->
                                         <Label fx:id="submitStatusLabel"
                                                text="Pending"
                                                styleClass="status-pill, status-pending"/>
                                     </children>
                                 </HBox>
 
-                                <!-- SUBMIT -->
+                                <!-- Button: clickable button that runs a handler; text "Submit Reservation"; controller field "submitReservationButton". -->
                                 <Button fx:id="submitReservationButton"
                                         text="Submit Reservation"
                                         mnemonicParsing="false"
@@ -643,7 +780,9 @@
                                         disable="true"
                                         styleClass="btn-primary, btn-submit">
 
+                                    <!-- VBox.margin: extra space around this child inside its VBox. -->
                                     <VBox.margin>
+                                        <!-- Insets: space amounts for top, right, bottom and left. -->
                                         <Insets top="36.0"/>
                                     </VBox.margin>
                                 </Button>
