@@ -7,6 +7,7 @@ import com.dssc.model.User;
 import com.dssc.service.AdminUserService;
 import com.dssc.service.impl.AdminUserServiceImpl;
 import com.dssc.util.DisplayFormat;
+import com.dssc.util.FixedTableColumns;
 import com.dssc.util.ModalOverlay;
 import com.dssc.util.SessionManager;
 
@@ -69,6 +70,7 @@ public class AdminUsersController extends AdminRefreshable {
         statusFilter.setValue("All Status");
 
         configureColumns();
+        FixedTableColumns.lock(userTable);
         userTable.setItems(rows);
         userTable.setPlaceholder(new Label("No accounts match the current filters."));
 

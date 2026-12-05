@@ -19,6 +19,7 @@ import com.dssc.service.ImageStorageService;
 import com.dssc.service.impl.AdminReservationServiceImpl;
 import com.dssc.service.impl.ImageStorageServiceImpl;
 import com.dssc.util.DisplayFormat;
+import com.dssc.util.FixedTableColumns;
 import com.dssc.util.ModalOverlay;
 import com.dssc.util.SessionManager;
 
@@ -26,6 +27,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -82,6 +84,7 @@ public class AdminReservationController extends AdminRefreshable {
     @FXML private HBox availabilityBox;
     @FXML private Label availabilityLabel;
     @FXML private Label messageLabel;
+    @FXML private Button cancelReservationButton;
 
     private final AdminReservationService reservationService;
     private final AdminDAO adminDAO;
@@ -109,6 +112,7 @@ public class AdminReservationController extends AdminRefreshable {
         statusFilter.setValue("All Status");
 
         configureColumns();
+        FixedTableColumns.lock(reservationTable);
         reservationTable.setItems(rows);
         reservationTable.setPlaceholder(new Label("No reservations match the current filters."));
 
@@ -271,6 +275,24 @@ public class AdminReservationController extends AdminRefreshable {
         detailScheduleLabel.setText(DisplayFormat.fullSchedule(reservation));
         detailPurposeLabel.setText(reservation.getPurpose());
         refreshAvailability(reservation);
+        updateCancelAvailability(reservation);
+    }
+
+    /**
+     * Only a Pending request may be cancelled: an Approved or Rejected record is
+     * already decided, so the action is disabled and its guard says why.
+     */
+    private void updateCancelAvailability(Reservation reservation) {
+
+        boolean pending = reservation != null && isPending(reservation.getStatus());
+
+        if (cancelReservationButton != null) {
+            cancelReservationButton.setDisable(!pending);
+        }
+    }
+
+    private boolean isPending(String status) {
+        return status != null && "Pending".equalsIgnoreCase(status.trim());
     }
 
     private void loadEquipmentItems(Reservation reservation) {
@@ -330,6 +352,7 @@ public class AdminReservationController extends AdminRefreshable {
         equipmentSection.setVisible(false);
         availabilityLabel.setText("");
         messageLabel.setText("");
+        updateCancelAvailability(null);
     }
 
     // =========================================================
@@ -396,6 +419,12 @@ public class AdminReservationController extends AdminRefreshable {
     @FXML
     private void handleCancelReservation() {
         if (!requireSelection()) {
+            return;
+        }
+
+        if (!isPending(selected.getStatus())) {
+            messageLabel.setText("Only Pending reservations can be cancelled.");
+            updateCancelAvailability(selected);
             return;
         }
         User admin = SessionManager.getCurrentUser();

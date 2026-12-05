@@ -14,6 +14,7 @@ import com.dssc.service.ImageStorageService;
 import com.dssc.service.impl.AdminCatalogServiceImpl;
 import com.dssc.service.impl.ImageStorageServiceImpl;
 import com.dssc.util.DisplayFormat;
+import com.dssc.util.FixedTableColumns;
 import com.dssc.util.ImageFilePicker;
 import com.dssc.util.ModalOverlay;
 
@@ -92,6 +93,7 @@ public class AdminClassroomController extends AdminRefreshable {
     public void initialize() {
         statusCombo.setItems(FXCollections.observableArrayList("Active", "Inactive"));
         configureColumns();
+        FixedTableColumns.lock(classroomTable);
         classroomTable.setItems(classrooms);
         classroomTable.setPlaceholder(new Label("No classrooms yet. Add the first classroom."));
         loadLookups();

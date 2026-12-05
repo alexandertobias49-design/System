@@ -14,6 +14,7 @@ import com.dssc.service.ImageStorageService;
 import com.dssc.service.impl.AdminCatalogServiceImpl;
 import com.dssc.service.impl.ImageStorageServiceImpl;
 import com.dssc.util.DisplayFormat;
+import com.dssc.util.FixedTableColumns;
 import com.dssc.util.ImageFilePicker;
 import com.dssc.util.ModalOverlay;
 
@@ -96,6 +97,7 @@ public class AdminEquipmentController extends AdminRefreshable {
     public void initialize() {
         statusCombo.setItems(FXCollections.observableArrayList("Active", "Inactive"));
         configureColumns();
+        FixedTableColumns.lock(equipmentTable);
         equipmentTable.setItems(equipmentItems);
         equipmentTable.setPlaceholder(new Label("No equipment yet. Add the first item."));
         loadCategories();

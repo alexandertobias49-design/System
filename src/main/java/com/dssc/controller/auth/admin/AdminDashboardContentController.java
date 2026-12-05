@@ -11,6 +11,7 @@ import com.dssc.model.Reservation;
 import com.dssc.service.AdminReservationService;
 import com.dssc.service.impl.AdminReservationServiceImpl;
 import com.dssc.util.DisplayFormat;
+import com.dssc.util.FixedTableColumns;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.DoubleBinding;
@@ -78,6 +79,7 @@ public class AdminDashboardContentController extends AdminRefreshable {
     public void initialize() {
         stretchStatisticCards();
         configureColumns();
+        FixedTableColumns.lock(recentTable);
         recentTable.setItems(recentItems);
         recentTable.setPlaceholder(new Label("No reservation requests yet."));
         refreshData();

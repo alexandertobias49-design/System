@@ -162,7 +162,8 @@
                                     text="Reject" HBox.hgrow="ALWAYS"/>
                         </children>
                     </HBox>
-                    <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                    <Button fx:id="cancelReservationButton" maxWidth="1.7976931348623157E308"
+                            mnemonicParsing="false"
                             onAction="#handleCancelReservation" styleClass="ghost-button"
                             text="Cancel Reservation"/>
                     <Label fx:id="messageLabel" minHeight="0.0" styleClass="error-text" text="" wrapText="true"/>
